@@ -1,4 +1,15 @@
-# My Car (Android app)
+# My Car
+
+## App version and in-app updates
+
+- Every GitHub build gets a new version: 1.0.1, 1.0.2, 1.0.3 …
+- The app shows its version in **More → Settings & updates**.
+- When the app opens, it checks GitHub for a newer version (every 6 hours) and shows an **Update now** card. You can also tap **Check**.
+- **Update now** downloads the new APK in your browser. Tap it and choose **Install**. Your data stays.
+- For this to work, the GitHub project must be **public** (the setup script asks you).
+- To publish an update from your Mac: `bash push-to-github.sh "What changed"`
+
+ (Android app)
 
 Car care app for car owners in Pakistan. It tracks service items (oil, brakes, tyres, battery and more),
 shows tyre pressure and oil grade for your model, keeps a fuel log with your real fuel average,

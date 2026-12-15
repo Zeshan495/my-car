@@ -40,15 +40,33 @@ if [ -z "$(git config user.email || true)" ]; then
   git config user.email "$(gh api user -q .id)+$LOGIN@users.noreply.github.com"
 fi
 git add -A
-git commit -m "My Car app" || echo "(nothing new to save)"
+MSG="${1:-My Car update}"
+git commit -m "$MSG" || echo "(nothing new to save)"
 
-echo "== 4. Uploading to GitHub =="
+echo "== 4. Creating the GitHub project =="
+echo "The in-app Update button can only see new versions if the project is PUBLIC."
+echo "Public means anyone can see the app code and download the app (no personal data is in it)."
+read -r -p "Make the project public so in-app updates work? (y/n) " PUB
 if gh repo view "$LOGIN/$REPO_NAME" >/dev/null 2>&1; then
   git remote get-url origin >/dev/null 2>&1 || git remote add origin "https://github.com/$LOGIN/$REPO_NAME.git"
-  git push -u origin main
+  if [ "$PUB" = "y" ] || [ "$PUB" = "Y" ]; then
+    gh repo edit "$LOGIN/$REPO_NAME" --visibility public --accept-visibility-change-consequences
+  fi
 else
-  gh repo create "$REPO_NAME" --private --source=. --remote=origin --push
+  if [ "$PUB" = "y" ] || [ "$PUB" = "Y" ]; then VIS="--public"; else VIS="--private"; fi
+  gh repo create "$REPO_NAME" $VIS --source=. --remote=origin
 fi
+
+echo "== 5. Saving the signing key on GitHub (kept secret) =="
+if [ -f signing/debug.keystore ]; then
+  base64 < signing/debug.keystore | tr -d '\n' | gh secret set DEBUG_KEYSTORE_B64 --repo "$LOGIN/$REPO_NAME"
+  echo "Signing key saved."
+else
+  echo "WARNING: signing/debug.keystore not found. Updates may not install over the old app."
+fi
+
+echo "== 6. Uploading =="
+git push -u origin main
 
 echo ""
 echo "Done! GitHub is now building your APK (takes about 5 minutes)."

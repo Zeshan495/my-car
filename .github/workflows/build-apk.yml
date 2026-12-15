@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      APP_VERSION: 1.0.${{ github.run_number }}
+      APP_CODE: ${{ github.run_number }}
     steps:
       - name: Get the code
         uses: actions/checkout@v4
@@ -26,12 +29,31 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Put version and GitHub project name into the app
+        run: |
+          sed -i "s|__APP_VERSION__|${APP_VERSION}|g; s|__APP_REPO__|${GITHUB_REPOSITORY}|g" www/index.html
+          grep -q "${APP_VERSION}" www/index.html
+
+      - name: Use the same signing key every time (so updates install over the old app)
+        env:
+          KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            echo "Using saved signing key."
+          else
+            echo "::warning::DEBUG_KEYSTORE_B64 secret is missing. Run push-to-github.sh again, or updates will not install over the old app."
+          fi
+
       - name: Install packages
         run: npm install
 
       - name: Create Android project
         run: |
           npx cap add android
+          sed -i -E "s/versionCode [0-9]+/versionCode ${APP_CODE}/; s/versionName \"[^\"]*\"/versionName \"${APP_VERSION}\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
           npx cap sync android
 
       - name: Build APK
@@ -52,8 +74,11 @@ jobs:
       - name: Publish APK on Releases page
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: My Car (build ${{ github.run_number }})
-          body: Download MyCar.apk below and open it on your Android phone.
+          tag_name: v${{ env.APP_VERSION }}
+          name: My Car ${{ env.APP_VERSION }}
+          body: |
+            What's new: ${{ github.event.head_commit.message || 'New build' }}
+
+            Open MyCar.apk on your Android phone to install.
           files: MyCar.apk
           make_latest: true

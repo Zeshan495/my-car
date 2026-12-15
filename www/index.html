@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Car</title>
 <meta name="claude:search" content="My Car is an offline car care app for car owners in Pakistan. It tracks oil changes and other service items, shows tyre pressure and oil grade for your model, and logs fuel to show your real fuel average. It also compares cars from Suzuki, Honda, Toyota, Kia, Hyundai, Changan and Haval, with sources for each figure.">
-<meta name="theme-color" content="#0F1B2D">
+<meta name="theme-color" content="#F4F6F9">
 <style>
 :root{
-  --bg:#F3EFE8; --bg2:#EAE4DA; --card:#FFFFFF; --ink:#141922; --muted:#5B6473; --line:#E2DBCF;
+  --bg:#F4F6F9; --bg2:#EBEEF3; --card:#FFFFFF; --ink:#141922; --muted:#5A6474; --line:#E2E6EC;
+  --heroBg:linear-gradient(155deg,#FFFFFF 0%,#FFF4EC 55%,#FFE3D1 100%); --heroInk:#141922; --heroMuted:#5A6474; --heroGlass:rgba(20,25,34,.04); --heroBorder:rgba(20,25,34,.08); --heroTrack:rgba(20,25,34,.08);
   --pri:#E8501A; --pri2:#FF7A3D; --priInk:#FFFFFF; --priSoft:#FDE6DA;
   --acc:#0B8A7C; --accSoft:#D5F0EB;
   --navy:#0F1B2D; --navy2:#1C2E48; --onNavy:#F4F6FA;
@@ -22,6 +23,7 @@
   --pri:#FF6A2E; --pri2:#FF9156; --priInk:#1A0B03; --priSoft:#3A2016;
   --acc:#2CC4B1; --accSoft:#0F302C;
   --navy:#101B2C; --navy2:#1A2A42; --onNavy:#F4F6FA;
+  --heroBg:radial-gradient(120% 120% at 100% 0%,#1C2E48 0%,#101B2C 60%); --heroInk:#F4F6FA; --heroMuted:#AEB9CB; --heroGlass:rgba(255,255,255,.08); --heroBorder:rgba(255,255,255,.16); --heroTrack:rgba(255,255,255,.12);
   --ok:#3DD47F; --okSoft:#123222; --soon:#F5B53D; --soonSoft:#352812; --due:#FF6B6F; --dueSoft:#3A1719; --unk:#9BA6B6; --unkSoft:#1D2635;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
   color-scheme:dark;
@@ -63,11 +65,12 @@ p{margin:.35em 0}
 .iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
 .pill .ic{width:15px;height:15px}
+.st-fine{background:var(--accSoft);color:var(--acc)}
 .st-ok{background:var(--okSoft);color:var(--ok)}.st-soon{background:var(--soonSoft);color:var(--soon)}.st-due{background:var(--dueSoft);color:var(--due)}.st-unknown{background:var(--unkSoft);color:var(--unk)}
 .lvl{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:2px 6px;vertical-align:middle}
 .lvl-official,.lvl-model{background:var(--okSoft);color:var(--ok)}.lvl-reported{background:var(--accSoft);color:var(--acc)}.lvl-ref{background:var(--soonSoft);color:var(--soon)}.lvl-general{background:var(--unkSoft);color:var(--unk)}.lvl-pw{background:var(--priSoft);color:var(--pri)}
 /* buttons */
-.btn{white-space:nowrap;appearance:none;border:0;border-radius:14px;min-height:48px;padding:12px 18px;font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:var(--priInk);transition:transform .12s ease,filter .2s}
+.btn{text-decoration:none;white-space:nowrap;appearance:none;border:0;border-radius:14px;min-height:48px;padding:12px 18px;font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:var(--priInk);transition:transform .12s ease,filter .2s}
 .btn:active{transform:scale(.97)}
 .btn.sec{background:var(--bg2);color:var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
@@ -105,22 +108,23 @@ textarea.inp{min-height:110px;resize:vertical;font-family:ui-monospace,Menlo,Con
 .rowcard .thumb{width:84px;flex:none}
 .rowcard .ic.chev{color:var(--muted)}
 /* hero */
-.hero{background:radial-gradient(120% 120% at 100% 0%,var(--navy2) 0%,var(--navy) 60%);color:var(--onNavy);border-radius:26px;padding:18px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,46,.35),transparent 70%)}
-.hero .muted{color:#AEB9CB}
+.hero{background:var(--heroBg);color:var(--heroInk);border:1px solid var(--heroBorder);border-radius:26px;padding:18px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,46,.28),transparent 70%)}
+.hero .muted{color:var(--heroMuted)}
+.herobtn{background:var(--heroGlass);border-color:var(--heroBorder);color:var(--heroInk)}
 .hero .carbox{margin:6px -6px 0;animation:driveIn .9s cubic-bezier(.2,.8,.2,1) both}
-.hero .switch{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;min-height:44px;padding:6px 14px;font-weight:750;display:inline-flex;align-items:center;gap:6px;cursor:pointer;max-width:100%}
+.hero .switch{background:var(--heroGlass);color:var(--heroInk);border:1px solid var(--heroBorder);border-radius:999px;min-height:44px;padding:6px 14px;font-weight:750;display:inline-flex;align-items:center;gap:6px;cursor:pointer;max-width:100%}
 .hero .switch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hero .stats{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:6px;position:relative;z-index:1}
 .ring{width:118px;height:118px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .ring .val b{font-size:32px;font-weight:900;display:block;line-height:1}
-.ring .val small{font-size:11.5px;color:#AEB9CB;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.ring .val small{font-size:11.5px;color:var(--heroMuted);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .ring circle{fill:none;stroke-width:11;stroke-linecap:round}
-.ring .trk{stroke:rgba(255,255,255,.12)}
+.ring .trk{stroke:var(--heroTrack)}
 .ring .bar{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
-.odo{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;color:#fff;text-align:left;cursor:pointer;width:100%;min-height:44px}
+.odo{background:var(--heroGlass);border:1px solid var(--heroBorder);border-radius:16px;padding:10px 12px;color:var(--heroInk);text-align:left;cursor:pointer;width:100%;min-height:44px}
 .odo b{font-size:22px;font-weight:850}.odo .ic{width:16px;height:16px;vertical-align:-2px;opacity:.7}
 /* next up */
 .next{display:flex;gap:12px;align-items:flex-start}
@@ -238,6 +242,24 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
 .pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
 .stagger>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
 .stagger>*:nth-child(2){animation-delay:.04s}.stagger>*:nth-child(3){animation-delay:.08s}.stagger>*:nth-child(4){animation-delay:.12s}.stagger>*:nth-child(5){animation-delay:.16s}.stagger>*:nth-child(6){animation-delay:.2s}.stagger>*:nth-child(n+7){animation-delay:.24s}
+/* three-way choice + service groups */
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.choice3{position:relative;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:750;font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;cursor:pointer;line-height:1.15;color:var(--ink)}
+.choice3 input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice3[aria-pressed="true"],form[data-mode="known"] .choice3[data-m="known"],form[data-mode="unknown"] .choice3[data-m="unknown"]{border-color:var(--pri);background:var(--priSoft)}
+.choice3[data-m="fine"][aria-pressed="true"],form[data-mode="fine"] .choice3[data-m="fine"]{border-color:var(--acc);background:var(--accSoft)}
+.knownOnly,.fineOnly,.unkOnly{display:none}
+form[data-mode="known"] .knownOnly,form[data-mode="fine"] .fineOnly,form[data-mode="unknown"] .unkOnly{display:block}
+.sumstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sumstrip a{border-radius:16px;padding:10px 4px;text-align:center;text-decoration:none}
+.sumstrip b{display:block;font-size:24px;font-weight:900;line-height:1.1}
+.sumstrip span{font-size:12px;font-weight:750}
+.acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.acts3 .btn{white-space:normal;line-height:1.1;padding:8px 4px;font-size:14px;min-height:44px}
+.svc.slim{padding:12px 14px}
+.grp-h{display:flex;align-items:center;gap:8px;margin:24px 2px 10px}
+.grp-h h2{font-size:18px}
+.grp-h .cnt{font-size:13px;font-weight:800;border-radius:999px;padding:2px 9px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes driveIn{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes slideIn{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
@@ -652,10 +674,47 @@ function carSVG(body, color, opts = {}) {
 }
 const COLORS = [['#E8501A','Orange'],['#F2F2F0','White'],['#B9BEC6','Silver'],['#5E6570','Grey'],['#15171B','Black'],['#C3202A','Red'],['#1F4FA8','Blue'],['#0B8A7C','Teal'],['#2F6B3A','Green'],['#7A5230','Brown'],['#C9A227','Gold']];
 
+/* ================= APP VERSION & UPDATES ================= */
+/* GitHub Actions replaces these placeholders when it builds the APK. */
+const APP = {ver: '__APP_VERSION__', repo: '__APP_REPO__'};
+const APP_DEV = APP.ver.indexOf('__') === 0;
+const appVer = () => APP_DEV ? 'Preview' : APP.ver;
+const isNative = () => !!(window.Capacitor && (window.Capacitor.isNativePlatform ? window.Capacitor.isNativePlatform() : window.Capacitor.platform && window.Capacitor.platform !== 'web'));
+const canUpdate = () => isNative() && !APP_DEV && /^[\w.-]+\/[\w.-]+$/.test(APP.repo);
+function verNewer(a, b) { const x = String(a).split('.').map(n => parseInt(n, 10) || 0), y = String(b).split('.').map(n => parseInt(n, 10) || 0); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
+const updAvail = () => !!(S.upd && S.upd.ver && !APP_DEV && verNewer(S.upd.ver, APP.ver));
+const safeUrl = u => /^https:\/\/(github\.com|objects\.githubusercontent\.com|release-assets\.githubusercontent\.com)\//.test(u || '') ? u : '';
+let updBusy = false;
+async function checkUpdate(manual) {
+  if (!canUpdate()) { if (manual) toast(isNative() ? 'This copy was not built on GitHub, so it cannot check.' : 'Updates work in the Android app.'); return; }
+  if (updBusy) return; updBusy = true; if (manual) { toast('Checking for updates…'); }
+  try {
+    const r = await fetch('https://api.github.com/repos/' + APP.repo + '/releases/latest', {headers: {Accept: 'application/vnd.github+json'}, cache: 'no-store'});
+    if (r.status === 404) { if (manual) toast('No release found. Make sure the GitHub project is public.'); return; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const ver = String(j.tag_name || '').replace(/^v/i, '');
+    const apk = (j.assets || []).find(a => /\.apk$/i.test(a.name || ''));
+    S.upd = {ver, url: safeUrl(apk ? apk.browser_download_url : '') || safeUrl(j.html_url), page: safeUrl(j.html_url), notes: String(j.body || '').slice(0, 600), date: (j.published_at || '').slice(0, 10), checked: Date.now()};
+    save(); render();
+    if (manual) toast(updAvail() ? 'New version ' + ver + ' is ready!' : 'You have the latest version.');
+  } catch (e) { if (manual) toast('Could not check. Please check your internet.'); }
+  finally { updBusy = false; }
+}
+function updCard(compact) {
+  if (!updAvail()) return '';
+  const u = S.upd;
+  return '<div class="card mt" style="border:2px solid var(--pri)"><div class="row"><div class="mono" style="background:var(--priSoft);color:var(--pri)">' + icon('down') + '</div><div class="grow"><h3>Update available</h3><p class="muted small">Version ' + esc(u.ver) + ' is ready. You have ' + esc(APP.ver) + '.</p></div></div>' +
+   (!compact && u.notes ? '<p class="small" style="white-space:pre-line">' + esc(u.notes) + '</p>' : '') +
+   (u.url ? '<a class="btn block mt" href="' + esc(u.url) + '">' + icon('down') + 'Update now</a>' : '') +
+   '<p class="tiny muted mt">The new app downloads in your browser. Tap the file and choose Install. Your cars and data stay.</p></div>';
+}
+
 /* ================= STATE ================= */
 const KEY = 'mycar.v1';
-const DEF = () => ({cars: [], active: null, theme: 'auto', onboarded: false, emergency: {}, lastPrice: '', cmp: ['swift', 'city', 'yaris']});
+const DEF = () => ({cars: [], active: null, theme: 'light', onboarded: false, emergency: {}, lastPrice: '', cmp: ['swift', 'city', 'yaris']});
 let S = load();
+if (!S.themeV2) { if (S.theme === 'auto') S.theme = 'light'; S.themeV2 = 1; save(); }
 function load() { try { const raw = localStorage.getItem(KEY); const s = raw ? JSON.parse(raw) : null; return Object.assign(DEF(), s && typeof s === 'object' ? s : {}); } catch (e) { return DEF(); } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked: app keeps working for this session */ } }
 const activeCar = () => S.cars.find(c => c.id === S.active) || S.cars[0] || null;
@@ -708,7 +767,15 @@ function itemStatus(car, it) {
   let kmLeft = null, dLeft = null, dueKm = null, dueDate = null, frac = 1, has = false;
   if (iv.km && st.km != null && st.km !== '') { dueKm = Number(st.km) + iv.km; kmLeft = dueKm - cur; frac = Math.min(frac, kmLeft / iv.km); has = true; }
   if (iv.mo && st.date) { dueDate = addMonths(parseD(st.date), iv.mo); dLeft = daysBetween(now, dueDate); frac = Math.min(frac, dLeft / (iv.mo * 30.44)); has = true; }
-  if (!has) return {s: 'unknown', iv, st, frac: null, rank: 2};
+  if (!has) {
+    if (st.fine && st.fineDate) {
+      const fd = parseD(st.fineDate), recheck = addMonths(fd, 6);
+      const kmSince = st.fineKm != null ? cur - Number(st.fineKm) : 0, kmLim = iv.km ? Math.min(10000, iv.km / 2) : 10000;
+      if (now < recheck && kmSince < kmLim) return {s: 'fine', iv, st, frac: null, rank: 3, recheck, when: recheck};
+      return {s: 'unknown', iv, st, frac: null, rank: 2, stale: true};
+    }
+    return {s: 'unknown', iv, st, frac: null, rank: 2};
+  }
   let kmDate = kmLeft != null ? addDays(now, kmLeft / (kmPerMonth(car) / 30.44)) : null;
   const when = [kmDate, dueDate].filter(Boolean).sort((a, b) => a - b)[0];
   const s = frac <= 0 ? 'due' : (frac < .15 || (kmLeft != null && kmLeft < 1000) || (dLeft != null && dLeft < 30)) ? 'soon' : 'ok';
@@ -717,18 +784,20 @@ function itemStatus(car, it) {
 function allStatus(car) { return itemsFor(car).map(it => ({it, ...itemStatus(car, it)})).sort((a, b) => a.rank - b.rank || ((a.when || 9e15) - (b.when || 9e15))); }
 function health(car) {
   const list = allStatus(car); let tw = 0, pen = 0;
-  list.forEach(x => { tw += x.it.w; pen += x.it.w * (x.s === 'due' ? 1 : x.s === 'soon' ? .45 : x.s === 'unknown' ? .3 : (x.frac < .35 ? .1 : 0)); });
+  list.forEach(x => { tw += x.it.w; pen += x.it.w * (x.s === 'due' ? 1 : x.s === 'soon' ? .45 : x.s === 'unknown' ? .3 : x.s === 'fine' ? .08 : (x.frac < .35 ? .1 : 0)); });
   return tw ? Math.round(100 * (1 - pen / tw)) : 100;
 }
-const ST_LABEL = {due: 'Due now', soon: 'Soon', ok: 'OK', unknown: 'Not sure'};
-const ST_ICON = {due: 'alert', soon: 'clock', ok: 'check', unknown: 'info'};
+const ST_LABEL = {due: 'Due now', soon: 'Soon', ok: 'OK', unknown: 'Not sure', fine: 'Working fine'};
+const ST_ICON = {due: 'alert', soon: 'clock', ok: 'check', unknown: 'info', fine: 'check'};
 const statusPill = s => '<span class="pill st-' + s + '">' + icon(ST_ICON[s]) + ST_LABEL[s] + '</span>';
 const LVL_TXT = {official: 'Official', model: 'For this model', reported: 'Owner-reported', ref: 'Reference', general: 'General', pw: 'PakWheels', custom: 'Your setting'};
 const lvlBadge = l => '<span class="lvl lvl-' + (l === 'custom' ? 'model' : l) + '">' + (LVL_TXT[l] || l) + '</span>';
 function dueText(x) {
-  if (x.s === 'unknown') return 'We do not know when this was last done. Get it checked.';
+  if (x.s === 'fine') return 'You said it works fine. Check again by ' + fmtMonth(x.recheck) + '.';
+  if (x.s === 'unknown' && x.stale) return 'You said it was fine in ' + fmtMonth(parseD(x.st.fineDate)) + '. Time to check it again.';
+  if (x.s === 'unknown') return 'When was it last done? Or is it working fine?';
   const parts = [];
-  if (x.kmLeft != null) parts.push(x.kmLeft <= 0 ? 'Over by ' + kmTxt(-x.kmLeft) : kmTxt(x.kmLeft) + ' left');
+  if (x.kmLeft != null) { const kl = Math.round(x.kmLeft); parts.push(kl === 0 ? 'Due at this km' : kl < 0 ? 'Over by ' + kmTxt(-kl) : kmTxt(kl) + ' left'); }
   if (x.dLeft != null) parts.push(x.dLeft <= 0 ? 'Date passed (' + fmtMonth(x.dueDate) + ')' : (x.dLeft < 60 ? x.dLeft + ' days left' : 'by ' + fmtMonth(x.dueDate)));
   return parts.join(' · ');
 }
@@ -758,7 +827,7 @@ function confetti() {
 function applyTheme() {
   const dark = S.theme === 'dark' || (S.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', dark ? '#0A0F17' : '#0F1B2D');
+  const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', dark ? '#0A0F17' : '#F4F6F9');
 }
 const seasonNow = () => { const m = new Date().getMonth() + 1; return SEASONS.find(s => s.m.includes(m)) || SEASONS[0]; };
 
@@ -802,10 +871,10 @@ function vHome() {
   const milestone = Math.ceil((cur + 1) / 10000) * 10000; const msDate = addDays(new Date(), (milestone - cur) / (kpm / 30.44));
   const tp = tpFor(car); const sea = seasonNow(); const fa = fuelStats(car);
   const odoOld = odoAgeDays(car) > 30;
-  let h = '<section class="hero">' +
-   '<div class="row between"><button class="switch" data-act="garageSheet" aria-label="Switch car">' + icon('car') + '<span>' + esc(carName(car)) + '</span>' + icon('down') + '</button><a class="iconbtn" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff" href="#/sos" aria-label="Emergency card">' + icon('shield') + '</a></div>' +
+  let h = (updAvail() ? updCard(true).replace('card mt', 'card') + '<div class="mt"></div>' : '') + '<section class="hero">' +
+   '<div class="row between"><button class="switch" data-act="garageSheet" aria-label="Switch car">' + icon('car') + '<span>' + esc(carName(car)) + '</span>' + icon('down') + '</button><a class="iconbtn herobtn" href="#/sos" aria-label="Emergency card">' + icon('shield') + '</a></div>' +
    '<div class="carbox">' + carSVG(carBody(car), car.color, {spin: true, label: carName(car)}) + '</div>' +
-   '<div class="stats"><div class="ring" role="img" aria-label="Car health ' + score + ' out of 100"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="bar" cx="60" cy="60" r="52" stroke="' + ringCol + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/></svg><div class="val"><div><b data-count="' + score + '">' + score + '</b><small>Health</small></div></div></div>' +
+   '<div class="stats"><div class="ring" role="img" aria-label="Car health ' + score + ' out of 100"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="bar" cx="60" cy="60" r="52" stroke="' + rc + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/></svg><div class="val"><div><b data-count="' + score + '">' + score + '</b><small>Health</small></div></div></div>' +
    '<div class="stack" style="min-width:0"><div><div style="font-weight:850;font-size:18px">' + word + '</div><div class="muted small">' + (due ? due + ' due now' : 'Nothing overdue') + (soon ? ' · ' + soon + ' soon' : '') + '</div></div>' +
    '<button class="odo" data-act="odoSheet"><span class="muted tiny">' + (odoOld ? 'About · tap to fix' : 'Odometer') + '</span><br><b class="num">' + (odoOld ? '≈ ' : '') + num(cur) + '</b> km ' + icon('edit') + '</button></div></div></section>';
   if (next) {
@@ -825,7 +894,7 @@ function vHome() {
   h += '<div class="sec-title"><h2>Worth changing now</h2></div>';
   h += worth.length ? '<div class="list">' + worth.map(x => svcMini(x)).join('') + '</div>' : '<div class="ok-note">Nothing is due soon. Well done! Keep checking tyre pressure and oil level each month.</div>';
   const unk = list.filter(x => x.s === 'unknown').length;
-  if (unk) h += '<div class="card mt row"><div class="mono" style="background:var(--unkSoft);color:var(--unk)">' + unk + '</div><div class="grow small">items have no date yet. Add them for better advice.</div><a class="btn sm sec" href="#/service">Add</a></div>';
+  if (unk) h += '<div class="card mt row"><div class="mono" style="background:var(--unkSoft);color:var(--unk)">' + unk + '</div><div class="grow small"><b>Tell us about ' + unk + ' part' + (unk === 1 ? '' : 's') + '.</b><br><span class="muted">Is each one working fine, or do you know when it was done?</span></div><a class="btn sm sec" href="#/service">Check</a></div>';
   h += '<a class="card mt row" style="text-decoration:none;color:inherit" href="#/check"><div class="mono" style="background:var(--accSoft);color:var(--acc)">' + icon('clip') + '</div><div class="grow"><h3>Monthly check</h3><p class="muted small">' + checkDone(car) + ' of ' + CHECKLIST.length + ' done this month</p></div>' + icon('chev', 'chev') + '</a>';
   return h;
 }
@@ -837,11 +906,16 @@ function svcMini(x) {
 let svcFilter = 'all';
 function vService() {
   const car = activeCar(); if (!car) return topbar('Service') + noCar();
-  const list = allStatus(car); const counts = {all: list.length, due: 0, soon: 0, ok: 0, unknown: 0}; list.forEach(x => counts[x.s]++);
-  const shown = svcFilter === 'all' ? list : list.filter(x => x.s === svcFilter);
+  const list = allStatus(car);
+  const G = {need: list.filter(x => x.s === 'due' || x.s === 'soon'), unknown: list.filter(x => x.s === 'unknown'), fine: list.filter(x => x.s === 'fine'), ok: list.filter(x => x.s === 'ok')};
   let h = topbar('Service') + '<p class="muted small" style="margin-top:-8px">' + esc(carName(car)) + ' · ' + (severe(car) ? '<b>Severe use</b> (' + (car.dusty ? 'dusty roads' : 'city traffic') + '): some intervals are shorter.' : 'Normal use.') + '</p>';
-  h += '<div class="chips mt" role="group" aria-label="Filter">' + [['all', 'All'], ['due', 'Due'], ['soon', 'Soon'], ['unknown', 'Not sure'], ['ok', 'OK']].map(f => '<button class="chip" data-act="svcFilter" data-f="' + f[0] + '" aria-pressed="' + (svcFilter === f[0]) + '">' + f[1] + ' <span class="muted num">' + counts[f[0]] + '</span></button>').join('') + '</div>';
-  h += '<div class="list mt stagger">' + (shown.length ? shown.map(x => svcCard(car, x)).join('') : '<div class="card muted">Nothing here.</div>') + '</div>';
+  const tile = (id, n, label, cls) => '<a href="#/service" data-act="jump" data-to="g-' + id + '" class="st-' + cls + '"><b class="num">' + n + '</b><span>' + label + '</span></a>';
+  h += '<div class="sumstrip mt">' + tile('need', G.need.length, 'Attention', G.need.length ? 'due' : 'ok') + tile('unknown', G.unknown.length, 'Not sure', 'unknown') + tile('fine', G.fine.length, 'Working fine', 'fine') + tile('ok', G.ok.length, 'All good', 'ok') + '</div>';
+  const grp = (id, title, cls, arr, intro) => arr.length ? '<div class="grp-h" id="g-' + id + '"><h2>' + title + '</h2><span class="cnt st-' + cls + '">' + arr.length + '</span></div>' + (intro ? '<p class="muted small" style="margin:-4px 2px 10px">' + intro + '</p>' : '') + '<div class="list stagger">' + arr.map(x => svcCard(car, x)).join('') + '</div>' : '';
+  h += grp('need', 'Needs attention', 'due', G.need, '');
+  h += grp('unknown', 'Not sure yet', 'unknown', G.unknown, 'Tap "Working fine" if it has no problem, or set the last date if you know it.');
+  h += grp('fine', 'Working fine', 'fine', G.fine, 'We will ask you to check these again in about 6 months.');
+  h += grp('ok', 'All good', 'ok', G.ok, '');
   h += '<div class="sec-title"><h2>Service history</h2><button class="btn sm sec" data-act="doneSheet" data-k="">' + icon('plus') + 'Add</button></div>';
   const log = (car.log || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.km || 0) - (a.km || 0));
   const total = log.reduce((s, l) => s + (Number(l.cost) || 0), 0);
@@ -850,6 +924,14 @@ function vService() {
   return h;
 }
 function svcCard(car, x) {
+  if (x.s === 'unknown' || x.s === 'fine') {
+    const canFine = x.it.k !== 'oil';
+    return '<article class="card svc slim"><div class="head"><div class="icw st-' + x.s + '">' + icon(x.it.ic) + '</div><div class="grow"><div class="row between wrapf" style="gap:6px"><h3>' + esc(x.it.n) + '</h3>' + statusPill(x.s) + '</div><div class="muted small">' + esc(dueText(x)) + '</div></div></div>' +
+     (x.s === 'unknown'
+       ? '<div class="acts3"><button class="btn sm ghost" data-act="doneSheet" data-k="' + x.it.k + '">Done today</button>' + (canFine ? '<button class="btn sm sec" data-act="markFine" data-k="' + x.it.k + '" style="color:var(--acc)">Working fine</button>' : '<span></span>') + '<button class="btn sm ghost" data-act="itemSheet" data-k="' + x.it.k + '">Set date</button></div>'
+       : '<div class="acts3" style="grid-template-columns:1fr 1fr"><button class="btn sm sec" data-act="doneSheet" data-k="' + x.it.k + '">Done today</button><button class="btn sm ghost" data-act="itemSheet" data-k="' + x.it.k + '">Edit</button></div>') +
+     '</article>';
+  }
   const used = x.frac == null ? 0 : 1 - x.frac; const col = x.s === 'due' ? 'var(--due)' : x.s === 'soon' ? 'var(--soon)' : 'var(--ok)';
   const st = x.st || {};
   return '<article class="card svc"><div class="head"><div class="icw st-' + x.s + '">' + icon(x.it.ic) + '</div><div class="grow"><div class="row between wrapf" style="gap:6px"><h3>' + esc(x.it.n) + '</h3>' + statusPill(x.s) + '</div><div class="muted small">' + esc(dueText(x)) + '</div></div></div>' +
@@ -867,8 +949,14 @@ function doneSheetHTML(car, k) {
 }
 function itemSheetHTML(car, k) {
   const it = ITEMS.find(i => i.k === k); const st = (car.items || {})[k] || {}; const iv = interval(car, it);
-  return sheetHead(it.n) + '<form data-form="item" data-k="' + k + '"><p class="muted small">When was this last done? Leave empty if you do not know.</p><div class="grid2"><div><label class="f" for="ikm">At km</label><input class="inp num" id="ikm" name="km" inputmode="numeric" value="' + (st.km != null ? esc(st.km) : '') + '"></div><div><label class="f" for="idate">On date</label><input class="inp" id="idate" type="date" name="date" max="' + todayStr() + '" value="' + esc(st.date || '') + '"></div></div>' +
-   '<label class="check mt"><input type="checkbox" name="unknown"' + (st.unknown ? ' checked' : '') + '>I don\'t know</label>' +
+  const known = (st.km != null && st.km !== '') || !!st.date;
+  const canFine = k !== 'oil';
+  let mode = known ? 'known' : (st.fine && canFine) ? 'fine' : st.unknown ? 'unknown' : 'known';
+  const opt = (m, label) => '<label class="choice3" data-m="' + m + '"><input type="radio" name="mode" value="' + m + '"' + (mode === m ? ' checked' : '') + '>' + label + '</label>';
+  return sheetHead(it.n) + '<form data-form="item" data-k="' + k + '" data-mode="' + mode + '"><p class="muted small">How is it?</p><div class="seg3"' + (canFine ? '' : ' style="grid-template-columns:1fr 1fr"') + '>' + opt('known', 'I know when') + (canFine ? opt('fine', 'Working fine') : '') + opt('unknown', 'Don\'t know') + '</div>' +
+   '<div class="knownOnly"><div class="grid2"' + (iv.km ? '' : ' style="grid-template-columns:1fr"') + '>' + (iv.km ? '<div><label class="f" for="ikm">Last done at km</label><input class="inp num" id="ikm" name="km" inputmode="numeric" value="' + (st.km != null ? esc(st.km) : '') + '"></div>' : '<input type="hidden" name="km" value="">') + '<div><label class="f" for="idate">' + (iv.km ? 'On date' : 'Last done on') + '</label><input class="inp" id="idate" type="date" name="date" max="' + todayStr() + '" value="' + esc(st.date || '') + '"></div></div><p class="tiny muted">' + (iv.km ? 'Fill one or both.' : 'This one goes by date, not km.') + '</p></div>' +
+   '<div class="fineOnly ok-note mt">Good. No problem now. We will ask you to check it again in about 6 months.</div>' +
+   '<div class="unkOnly badge-note mt">Ask your mechanic to check it at your next service.</div>' +
    '<h3 class="mt">Your interval (optional)</h3><p class="muted small">Now: ' + [iv.km ? kmTxt(iv.km) : '', iv.mo ? iv.mo + ' months' : ''].filter(Boolean).join(' or ') + ' (' + LVL_TXT[iv.lvl] + '). Set your own from your manual.</p><div class="grid2"><div><label class="f" for="ickm">Every km</label><input class="inp num" id="ickm" name="ckm" inputmode="numeric" value="' + esc(st.ckm || '') + '" placeholder="' + (iv.km || '') + '"></div><div><label class="f" for="icmo">Every months</label><input class="inp num" id="icmo" name="cmo" inputmode="numeric" value="' + esc(st.cmo || '') + '" placeholder="' + (iv.mo || '') + '"></div></div>' +
    '<button class="btn block mt" type="submit">Save</button></form>';
 }
@@ -1018,7 +1106,7 @@ function vCompare() {
 /* ================= MORE ================= */
 function vMore() {
   const car = activeCar();
-  const items = [['tyres', 'tyre', 'Tyre pressure', 'For ' + (car ? carName(car) : 'your car')], ['garage', 'garage', 'My garage', S.cars.length + ' car' + (S.cars.length === 1 ? '' : 's')], ['check', 'clip', 'Monthly check', 'A 5-minute check each month'], ['sos', 'shield', 'Emergency card', '130, 1122, 15 and your insurance'], ['settings', 'gear', 'Settings & backup', 'Theme, backup, restore, reset']];
+  const items = [['tyres', 'tyre', 'Tyre pressure', 'For ' + (car ? carName(car) : 'your car')], ['garage', 'garage', 'My garage', S.cars.length + ' car' + (S.cars.length === 1 ? '' : 's')], ['check', 'clip', 'Monthly check', 'A 5-minute check each month'], ['sos', 'shield', 'Emergency card', '130, 1122, 15 and your insurance'], ['settings', 'gear', 'Settings & updates', 'Version ' + appVer() + (updAvail() ? ' · update ready!' : '') + ' · theme, backup']];
   let h = topbar('More') + '<div class="list morelist stagger">' + items.map(i => '<a class="rowcard" href="#/' + i[0] + '" style="text-decoration:none;color:inherit"><div class="mono">' + icon(i[1]) + '</div><div class="grow"><b>' + i[2] + '</b><div class="muted small">' + esc(i[3]) + '</div></div>' + icon('chev', 'chev') + '</a>').join('') + '</div>';
   const sea = seasonNow();
   h += '<div class="sec-title"><h2>' + icon(sea.ic) + ' ' + esc(sea.t) + ' tips</h2></div><div class="card">' + sea.tips.map(t => '<div class="tipcheck">' + icon('check') + '<span>' + esc(t) + '</span></div>').join('') + '</div>';
@@ -1051,10 +1139,13 @@ function vSos() {
 function vSettings() {
   let h = topbar('Settings', true);
   h += '<div class="card"><h3>Theme</h3><div class="seg mt" role="group" aria-label="Theme">' + [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(t => '<button data-act="theme" data-t="' + t[0] + '" aria-pressed="' + (S.theme === t[0]) + '">' + t[1] + '</button>').join('') + '</div><p class="muted tiny">Auto follows your phone setting.</p></div>';
+  const lastChk = S.upd && S.upd.checked ? new Date(S.upd.checked) : null;
+  h += '<div class="card mt"><h3>App version</h3><div class="row between mt"><div><div style="font-size:26px;font-weight:900" class="num">' + esc(appVer()) + '</div><div class="muted tiny">' + (canUpdate() ? (lastChk ? 'Last checked ' + fmtDate(lastChk) + ' ' + pad(lastChk.getHours()) + ':' + pad(lastChk.getMinutes()) : 'Not checked yet') : (isNative() ? 'Local build' : 'Web version · updates work in the Android app')) + '</div></div>' + (canUpdate() ? '<button class="btn sm sec" data-act="checkUpd">' + icon('route') + 'Check</button>' : '') + '</div>' +
+   (canUpdate() && S.upd && !updAvail() ? '<div class="ok-note mt">You have the latest version.</div>' : '') + '</div>' + updCard(false);
   h += '<div class="card mt"><h3>Backup</h3><p class="muted small">Copy your data and keep it safe, for example in WhatsApp to yourself.</p><button class="btn block mt" data-act="backup">' + icon('copy') + 'Copy backup</button></div>';
   h += '<div class="card mt"><h3>Restore</h3><p class="muted small">Paste a backup here. It replaces the data on this phone.</p><form data-form="restore"><label class="f" for="rtxt">Backup text</label><textarea class="inp" id="rtxt" name="txt" placeholder="Paste here"></textarea><button class="btn sec block mt" type="submit">Restore</button></form></div>';
   h += '<div class="card mt"><h3>Start again</h3><p class="muted small">Delete all cars and data from this phone.</p><button class="btn danger block mt" data-act="reset">' + icon('trash') + 'Reset app</button></div>';
-  h += '<p class="muted tiny mt" style="text-align:center">My Car · works offline · your data stays on this phone</p>';
+  h += '<p class="muted tiny mt" style="text-align:center">My Car ' + esc(appVer()) + ' · works offline · your data stays on this phone</p>';
   return h;
 }
 function noCar() { return '<div class="card empty"><p class="muted">Add your car first.</p><button class="btn" data-act="startSetup">' + icon('plus') + 'Add my car</button></div>'; }
@@ -1100,7 +1191,13 @@ function vSetup() {
     body = '<h1>Last oil change</h1><p class="muted">Engine oil and filter. Check your service book or the sticker on the windscreen.</p><div class="grid2"><div><label class="f" for="wok">At km</label><input class="inp num" id="wok" data-wzi="oil.km" inputmode="numeric" value="' + esc(o.km != null ? o.km : '') + '"' + (o.unknown ? ' disabled' : '') + '></div><div><label class="f" for="wod">On date</label><input class="inp" id="wod" type="date" max="' + todayStr() + '" data-wzi="oil.date" value="' + esc(o.date || '') + '"' + (o.unknown ? ' disabled' : '') + '></div></div><label class="check mt"><input type="checkbox" data-wzu="oil"' + (o.unknown ? ' checked' : '') + '>I don\'t know</label>';
   } else if (st === 'others') {
     const fake = Object.assign({}, d); const its = itemsFor(fake).filter(i => i.k !== 'oil' && i.k !== 'align' && i.k !== 'wipers');
-    body = '<h1>Other service</h1><p class="muted">Optional. Fill what you know. Skip the rest.</p><div class="list mt">' + its.map(it => { const o = d.items[it.k] || {}; return '<details class="itemrow"' + (o.km || o.date ? ' open' : '') + '><summary class="row" style="min-height:44px;cursor:pointer;font-weight:750">' + icon(it.ic) + '<span class="grow">' + esc(it.n) + '</span><span class="tiny muted">' + (o.km || o.date ? 'Added' : o.unknown ? 'Not sure' : 'Tap') + '</span></summary><div class="grid2"><div><label class="f" for="wi_' + it.k + 'k">At km</label><input class="inp num" id="wi_' + it.k + 'k" data-wzi="' + it.k + '.km" inputmode="numeric" value="' + esc(o.km != null ? o.km : '') + '"></div><div><label class="f" for="wi_' + it.k + 'd">On date</label><input class="inp" type="date" id="wi_' + it.k + 'd" max="' + todayStr() + '" data-wzi="' + it.k + '.date" value="' + esc(o.date || '') + '"></div></div><label class="check"><input type="checkbox" data-wzu="' + it.k + '"' + (o.unknown ? ' checked' : '') + '>I don\'t know</label></details>'; }).join('') + '</div>';
+    const answered = its.filter(it => { const o = d.items[it.k] || {}; return o._m || o.km || o.date || o.fine || o.unknown; }).length;
+    body = '<h1>How are these parts?</h1><p class="muted">For each part, pick one. You can skip any.</p>' +
+     '<div class="row mt" style="gap:8px"><button class="btn sm sec grow" data-act="wzAllFine" style="color:var(--acc)">' + icon('check') + 'All working fine</button><span class="muted small num">' + answered + ' / ' + its.length + '</span></div>' +
+     '<div class="list mt">' + its.map(it => { const o = d.items[it.k] || {}; const mode = o._m || ((o.km != null && o.km !== '') || o.date ? 'known' : o.fine ? 'fine' : o.unknown ? 'unknown' : '');
+       const b = (m, l) => '<button class="choice3" data-act="wzMode" data-k="' + it.k + '" data-m="' + m + '" aria-pressed="' + (mode === m) + '">' + l + '</button>';
+       return '<div class="itemrow"><div class="row" style="min-height:36px">' + icon(it.ic) + '<b class="grow">' + esc(it.n) + '</b>' + (mode ? '<span class="pill st-' + (mode === 'known' ? 'ok' : mode) + '">' + (mode === 'known' ? 'Date added' : mode === 'fine' ? 'Fine' : 'Not sure') + '</span>' : '') + '</div><div class="seg3" role="group" aria-label="' + esc(it.n) + '">' + b('known', 'I know when') + b('fine', 'Working fine') + b('unknown', 'Don\'t know') + '</div>' +
+        (mode === 'known' ? '<div class="grid2"' + (it.km ? '' : ' style="grid-template-columns:1fr"') + '>' + (it.km ? '<div><label class="f" for="wi_' + it.k + 'k">At km</label><input class="inp num" id="wi_' + it.k + 'k" data-wzi="' + it.k + '.km" inputmode="numeric" value="' + esc(o.km != null ? o.km : '') + '"></div>' : '') + '<div><label class="f" for="wi_' + it.k + 'd">On date</label><input class="inp" type="date" id="wi_' + it.k + 'd" max="' + todayStr() + '" data-wzi="' + it.k + '.date" value="' + esc(o.date || '') + '"></div></div>' : '') + '</div>'; }).join('') + '</div>';
   } else if (st === 'done') {
     body = '<div class="welcome"><div class="carbox">' + carSVG(d.body || (m ? m.body : 'sedan'), d.color, {spin: true, label: 'Your car'}) + '</div><h1>All set!</h1><p class="muted" style="font-size:18px">' + esc(d.nick || (m ? mName(m) : d.customName || 'Your car')) + ' is in your garage.</p><p class="small muted">You can change anything later from More → My garage.</p></div>';
     nextLbl = 'Go to my car';
@@ -1122,7 +1219,7 @@ function wzFinish() {
   if (!d.gear) d.gear = m ? m.gears[0] : 'MT';
   if (m) { d.body = m.body; delete d.customName; }
   if (!WZ.editId) d.odoDate = todayStr();
-  Object.keys(d.items).forEach(k => { const o = d.items[k]; if (o.km !== '' && o.km != null) o.km = toNum(o.km); if (o.km === '' ) o.km = null; });
+  Object.keys(d.items).forEach(k => { const o = d.items[k]; if (o.km !== '' && o.km != null) o.km = toNum(o.km); if (o.km === '' ) o.km = null; if (o.fine && !o.fineDate) { o.fineDate = todayStr(); o.fineKm = d.odo; } delete o._m; });
   const i = S.cars.findIndex(c => c.id === d.id); if (i >= 0) S.cars[i] = d; else S.cars.push(d);
   S.active = d.id; S.onboarded = true; save(); WZ = null; confetti(); go('home');
 }
@@ -1148,6 +1245,11 @@ const ACTS = {
  libBrand: t => { libBrand = t.dataset.b; render(); },
  addModel: t => { wzNew(); WZ.d.brand = modelById(t.dataset.id).brand; WZ.d.modelId = t.dataset.id; WZ.d.gear = modelById(t.dataset.id).gears[0]; WZ.step = 3; go('setup'); },
  cmpModel: t => { const id = t.dataset.id; let c = (S.cmp || []).filter(x => x && x !== id); c.unshift(id); S.cmp = c.slice(0, 3); save(); go('compare'); },
+ checkUpd: () => checkUpdate(true),
+ markFine: t => { const car = activeCar(); car.items = car.items || {}; const k = t.dataset.k; const o = car.items[k] || {}; car.items[k] = Object.assign(o, {fine: true, fineDate: todayStr(), fineKm: curKm(car), unknown: false, km: null, date: ''}); save(); toast((ITEMS.find(i => i.k === k) || {}).n + ': working fine ✓'); render(); },
+ jump: t => { const el = document.getElementById(t.dataset.to); if (el) el.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start'}); },
+ wzAllFine: () => { const its = itemsFor(Object.assign({}, WZ.d)).filter(i => i.k !== 'oil' && i.k !== 'align' && i.k !== 'wipers'); its.forEach(it => { const o = WZ.d.items[it.k] = WZ.d.items[it.k] || {}; if (!((o.km != null && o.km !== '') || o.date)) Object.assign(o, {_m: 'fine', fine: true, unknown: false, km: null, date: ''}); }); render(); toast('Marked as working fine'); },
+ wzMode: t => { const k = t.dataset.k, m = t.dataset.m; const o = WZ.d.items[k] = WZ.d.items[k] || {}; o._m = m; if (m === 'fine') Object.assign(o, {fine: true, unknown: false, km: null, date: ''}); else if (m === 'unknown') Object.assign(o, {unknown: true, fine: false, km: null, date: ''}); else Object.assign(o, {fine: false, unknown: false}); const y = window.scrollY; render(); window.scrollTo(0, y); },
  theme: t => { S.theme = t.dataset.t; save(); applyTheme(); render(); },
  backup: async () => { const ok = await copyText(JSON.stringify(Object.assign({app: 'my-car', v: 1, saved: todayStr()}, S))); toast(ok ? 'Backup copied. Paste it somewhere safe.' : 'Could not copy. Please try again.'); },
  reset: () => askConfirm('Reset the app?', 'All cars, service and fuel data will be deleted from this phone. Make a backup first.', 'Delete everything', () => { S = DEF(); save(); WZ = null; toast('App reset'); go('setup'); }, true),
@@ -1186,14 +1288,17 @@ const FORMS = {
   if (!keys.length) { toast('Tick at least one item.'); return; }
   if (kmv == null || kmv < 0) { toast('Please enter the odometer km.'); return; }
   car.items = car.items || {};
-  keys.forEach(k => { const o = car.items[k] || {}; car.items[k] = Object.assign(o, {km: kmv, date, unknown: false}); });
+  keys.forEach(k => { const o = car.items[k] || {}; car.items[k] = Object.assign(o, {km: kmv, date, unknown: false, fine: false}); });
   car.log = car.log || []; car.log.push({id: uid(), date, km: kmv, keys, cost: toNum(f.cost.value), notes: f.notes.value.trim().slice(0, 200)});
   if (kmv > (Number(car.odo) || 0) && date === todayStr()) { car.odo = kmv; car.odoDate = todayStr(); }
   save(); closeSheet(); confetti(); toast('Saved. Nice work!'); render();
  },
  item: f => {
   const car = activeCar(); const k = f.dataset.k; car.items = car.items || {}; const o = car.items[k] || {};
-  const unknown = f.unknown.checked; o.km = unknown ? null : toNum(f.km.value); o.date = unknown ? '' : f.date.value; o.unknown = unknown;
+  const mode = f.dataset.mode || 'known';
+  if (mode === 'known') { const kv = toNum(f.km.value), dv = f.date.value; const ivk = interval(car, ITEMS.find(i => i.k === k)); if (!ivk.km && !dv) { toast('Please enter the date.'); return; } if (kv == null && !dv) { toast('Enter the km or the date.'); return; } o.km = kv; o.date = dv; o.unknown = false; o.fine = false; }
+  else if (mode === 'fine') { if (!o.fine || !o.fineDate) { o.fineDate = todayStr(); o.fineKm = curKm(car); } o.fine = true; o.unknown = false; o.km = null; o.date = ''; }
+  else { o.unknown = true; o.fine = false; o.km = null; o.date = ''; }
   o.ckm = toNum(f.ckm.value) || null; o.cmo = toNum(f.cmo.value) || null; car.items[k] = o; save(); closeSheet(); toast('Saved'); render();
  },
  odo: f => { const car = activeCar(); const v = toNum(f.odo.value); if (v == null || v < 0) { toast('Please enter a number.'); return; } car.odo = v; car.odoDate = todayStr(); const k = toNum(f.kmMonth.value); if (k && k > 0) { car.kmMonth = k; car.kmAuto = false; } else car.kmAuto = true; save(); closeSheet(); toast('Odometer updated'); render(); },
@@ -1224,10 +1329,11 @@ document.addEventListener('input', e => {
   if (t.id === 'libq') { libQ = t.value; const l = $('#libList'); if (l) l.innerHTML = libListHTML(); return; }
   if (t.closest && t.closest('#tripForm')) { updateTrip(); return; }
   if (WZ && t.dataset.wz) { WZ.d[t.dataset.wz] = t.value; return; }
-  if (WZ && t.dataset.wzi) { const [k, f] = t.dataset.wzi.split('.'); WZ.d.items[k] = WZ.d.items[k] || {}; WZ.d.items[k][f] = t.value; if (t.value) WZ.d.items[k].unknown = false; return; }
+  if (WZ && t.dataset.wzi) { const [k, f] = t.dataset.wzi.split('.'); WZ.d.items[k] = WZ.d.items[k] || {}; WZ.d.items[k][f] = t.value; if (t.value) { WZ.d.items[k].unknown = false; WZ.d.items[k].fine = false; } return; }
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.name === 'mode' && t.form && t.form.dataset.form === 'item') { t.form.dataset.mode = t.value; return; }
   if (t.dataset.cmp != null) { const c = (S.cmp || []).slice(); while (c.length < 3) c.push(''); c[+t.dataset.cmp] = t.value; S.cmp = c; save(); render(); return; }
   if (t.dataset.tip != null) { tipTicks[t.dataset.tip] = t.checked; const car = activeCar(); const g = carGear(car); const tips = MILEAGE_TIPS.all.concat(MILEAGE_TIPS[g] || [], MILEAGE_TIPS[car.drive || 'mixed'] || []); const n = tips.filter(x => tipTicks[x]).length; const nd = $('.gauge .needle'); if (nd) nd.style.transform = 'rotate(' + (-90 + 180 * (0.25 + 0.7 * n / tips.length)) + 'deg)'; const sv = $('.gauge'); if (sv) sv.setAttribute('aria-label', 'Illustrative mileage gauge, ' + n + ' of ' + tips.length + ' tips ticked'); return; }
   if (t.dataset.cl != null) { const car = activeCar(); car.check = car.check || {}; const k = ym(); let a = car.check[k] || []; const i = +t.dataset.cl; a = t.checked ? [...new Set(a.concat(i))] : a.filter(x => x !== i); car.check[k] = a; save(); if (a.length === CHECKLIST.length) { confetti(); toast('Monthly check complete!'); } render(); return; }
@@ -1241,6 +1347,9 @@ window.addEventListener('hashchange', () => { if (!$('#sheet').hidden) closeShee
 if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const fn = () => { if (S.theme === 'auto') applyTheme(); }; mq.addEventListener ? mq.addEventListener('change', fn) : mq.addListener && mq.addListener(fn); }
 applyTheme();
 render();
+/* Check for a new version when the app opens (at most every 6 hours) */
+setTimeout(() => { if (canUpdate() && (!S.upd || !S.upd.checked || Date.now() - S.upd.checked > 6 * 3600000)) checkUpdate(false); }, 1500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && canUpdate() && S.upd && Date.now() - (S.upd.checked || 0) > 6 * 3600000) checkUpdate(false); });
 </script>
 </body>
 </html>
