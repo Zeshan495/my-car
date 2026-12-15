@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Car</title>
+<meta name="claude:search" content="My Car is an offline car care app for car owners in Pakistan. It tracks oil changes and other service items, shows tyre pressure and oil grade for your model, and logs fuel to show your real fuel average. It also compares cars from Suzuki, Honda, Toyota, Kia, Hyundai, Changan and Haval, with sources for each figure.">
+<meta name="theme-color" content="#0F1B2D">
+<style>
+:root{
+  --bg:#F3EFE8; --bg2:#EAE4DA; --card:#FFFFFF; --ink:#141922; --muted:#5B6473; --line:#E2DBCF;
+  --pri:#E8501A; --pri2:#FF7A3D; --priInk:#FFFFFF; --priSoft:#FDE6DA;
+  --acc:#0B8A7C; --accSoft:#D5F0EB;
+  --navy:#0F1B2D; --navy2:#1C2E48; --onNavy:#F4F6FA;
+  --ok:#138A48; --okSoft:#DDF3E5; --soon:#B86E00; --soonSoft:#FCEBCB; --due:#D23A3F; --dueSoft:#FBE0E0; --unk:#5B6473; --unkSoft:#E9ECF1;
+  --shadow:0 1px 2px rgba(20,25,34,.06),0 6px 20px rgba(20,25,34,.07);
+  --r:20px; --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0A0F17; --bg2:#121A26; --card:#141C28; --ink:#EEF1F6; --muted:#9BA6B6; --line:#243143;
+  --pri:#FF6A2E; --pri2:#FF9156; --priInk:#1A0B03; --priSoft:#3A2016;
+  --acc:#2CC4B1; --accSoft:#0F302C;
+  --navy:#101B2C; --navy2:#1A2A42; --onNavy:#F4F6FA;
+  --ok:#3DD47F; --okSoft:#123222; --soon:#F5B53D; --soonSoft:#352812; --due:#FF6B6F; --dueSoft:#3A1719; --unk:#9BA6B6; --unkSoft:#1D2635;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme]){
+  --bg:#0A0F17; --bg2:#121A26; --card:#141C28; --ink:#EEF1F6; --muted:#9BA6B6; --line:#243143;
+  --pri:#FF6A2E; --priInk:#1A0B03; --priSoft:#3A2016; --acc:#2CC4B1; --accSoft:#0F302C; color-scheme:dark; } }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:var(--acc);font-weight:600;word-break:break-word}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:10px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.wrap.nonav{padding-bottom:32px}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:28px;font-weight:850}
+h2{font-size:20px;font-weight:800}
+h3{font-size:17px;font-weight:750}
+p{margin:.35em 0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.tiny{font-size:12.5px}
+.num{font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrapf{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.stack>*+*{margin-top:12px}
+.mt{margin-top:16px}.mt2{margin-top:24px}.mb{margin-bottom:12px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card.flat{box-shadow:none}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 10px;gap:8px}
+.sec-title h2{font-size:19px}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:48px}
+.top h1{font-size:24px;flex:1;min-width:0}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill .ic{width:15px;height:15px}
+.st-ok{background:var(--okSoft);color:var(--ok)}.st-soon{background:var(--soonSoft);color:var(--soon)}.st-due{background:var(--dueSoft);color:var(--due)}.st-unknown{background:var(--unkSoft);color:var(--unk)}
+.lvl{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:2px 6px;vertical-align:middle}
+.lvl-official,.lvl-model{background:var(--okSoft);color:var(--ok)}.lvl-reported{background:var(--accSoft);color:var(--acc)}.lvl-ref{background:var(--soonSoft);color:var(--soon)}.lvl-general{background:var(--unkSoft);color:var(--unk)}.lvl-pw{background:var(--priSoft);color:var(--pri)}
+/* buttons */
+.btn{white-space:nowrap;appearance:none;border:0;border-radius:14px;min-height:48px;padding:12px 18px;font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:var(--priInk);transition:transform .12s ease,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--bg2);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.danger{background:var(--due);color:#fff}
+.btn.block{width:100%}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:15px;border-radius:12px}
+.linkbtn{background:none;border:0;color:var(--acc);font-weight:750;cursor:pointer;min-height:44px;padding:0 6px}
+/* forms */
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.inp{width:100%;font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px 12px;color:var(--ink)}
+.inp:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px var(--priSoft)}
+textarea.inp{min-height:110px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
+.check input{width:22px;height:22px;accent-color:var(--pri);flex:none}
+.seg{display:flex;background:var(--bg2);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;font-weight:750;cursor:pointer;font-size:15px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed="true"]{border-color:var(--pri);background:var(--priSoft);color:var(--ink)}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+/* brand tiles */
+.brands{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.brand{position:relative;overflow:hidden;border-radius:18px;border:1.5px solid var(--line);background:var(--card);min-height:76px;padding:14px;text-align:left;cursor:pointer;font-weight:850;font-size:19px;letter-spacing:.02em}
+.brand::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--bc)}
+.brand small{display:block;font-weight:600;font-size:13px;color:var(--muted);letter-spacing:0}
+.brand[aria-pressed="true"]{border-color:var(--pri);box-shadow:0 0 0 3px var(--priSoft)}
+.mono{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;flex:none}
+/* list rows */
+.list{display:flex;flex-direction:column;gap:10px}
+.rowcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:10px 12px;cursor:pointer;text-align:left;width:100%;min-height:64px}
+.rowcard[aria-pressed="true"]{border-color:var(--pri);box-shadow:0 0 0 3px var(--priSoft)}
+.rowcard .thumb{width:84px;flex:none}
+.rowcard .ic.chev{color:var(--muted)}
+/* hero */
+.hero{background:radial-gradient(120% 120% at 100% 0%,var(--navy2) 0%,var(--navy) 60%);color:var(--onNavy);border-radius:26px;padding:18px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,46,.35),transparent 70%)}
+.hero .muted{color:#AEB9CB}
+.hero .carbox{margin:6px -6px 0;animation:driveIn .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .switch{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;min-height:44px;padding:6px 14px;font-weight:750;display:inline-flex;align-items:center;gap:6px;cursor:pointer;max-width:100%}
+.hero .switch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero .stats{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:6px;position:relative;z-index:1}
+.ring{width:118px;height:118px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{font-size:32px;font-weight:900;display:block;line-height:1}
+.ring .val small{font-size:11.5px;color:#AEB9CB;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .trk{stroke:rgba(255,255,255,.12)}
+.ring .bar{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.odo{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;color:#fff;text-align:left;cursor:pointer;width:100%;min-height:44px}
+.odo b{font-size:22px;font-weight:850}.odo .ic{width:16px;height:16px;vertical-align:-2px;opacity:.7}
+/* next up */
+.next{display:flex;gap:12px;align-items:flex-start}
+.next .bigic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.next .bigic .ic{width:28px;height:28px}
+/* quick cards */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);cursor:pointer;text-align:left;min-height:112px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.qc:active{transform:scale(.98)}
+.qc .k{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:flex;gap:6px;align-items:center}
+.qc .k .ic{width:16px;height:16px;color:var(--pri)}
+.qc .v{font-size:22px;font-weight:850;line-height:1.1}
+.qc .v.sm{font-size:16px}
+.season{background:linear-gradient(135deg,var(--accSoft),var(--card));}
+/* progress */
+.prog{height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.svc{padding:14px}
+.svc .head{display:flex;gap:12px;align-items:center}
+.svc .icw{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--bg2)}
+.svc .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:14px;margin-top:10px}
+.svc .meta b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.svc .acts{display:flex;gap:8px;margin-top:12px}
+.svc .acts .btn{flex:1}
+details.why summary{cursor:pointer;color:var(--acc);font-weight:700;min-height:40px;display:flex;align-items:center;font-size:14px}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.nav a{flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:750;min-height:52px;justify-content:center;border-radius:14px;position:relative}
+.nav a[aria-current="page"]{color:var(--pri)}
+.nav a[aria-current="page"]::before{content:"";position:absolute;top:2px;width:28px;height:4px;border-radius:4px;background:var(--pri)}
+/* sheet */
+.sheet-wrap{position:fixed;inset:0;background:rgba(5,8,14,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet-wrap[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 12px}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* car svg */
+.carsvg{width:100%;height:auto;display:block;overflow:visible}
+.carsvg .win{fill:#1B2536;opacity:.9}
+.carsvg .shadow{fill:rgba(0,0,0,.22)}
+.carsvg .wheel{transform-box:fill-box;transform-origin:center}
+.carsvg.spin .wheel{animation:spin 1.1s linear 1}
+/* wizard */
+.wz{min-height:100vh;display:flex;flex-direction:column}
+.wz .dots{display:flex;gap:6px;justify-content:center;margin:6px 0 14px}
+.wz .dots i{width:8px;height:8px;border-radius:8px;background:var(--line);transition:all .3s}
+.wz .dots i.on{width:24px;background:var(--pri)}
+.wz .dots i.done{background:var(--acc)}
+.wz .body{flex:1;animation:slideIn .35s cubic-bezier(.2,.8,.2,1)}
+.wz .foot{display:flex;gap:10px;margin-top:20px;position:sticky;bottom:0;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.wz .foot .btn{flex:1}
+.wz h1{font-size:26px;margin-bottom:6px}
+.welcome{text-align:center;padding-top:10px}
+.welcome .carbox{max-width:320px;margin:10px auto;animation:driveIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:48px;height:48px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--pri)}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:14px;cursor:pointer;min-height:64px}
+.opt[aria-pressed="true"]{border-color:var(--pri);box-shadow:0 0 0 3px var(--priSoft)}
+.opt .ic{width:28px;height:28px;color:var(--pri)}
+.itemrow{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--card)}
+/* tyre page */
+.tyrestage{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.tyre{width:100%;max-width:170px;margin:auto;display:block}
+.tyre .rot{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+.psi{font-size:46px;font-weight:900;line-height:1}
+.psi small{font-size:16px;font-weight:700;color:var(--muted)}
+/* gauge */
+.gauge{width:100%;max-width:280px;display:block;margin:0 auto}
+.gauge .needle{transform-origin:140px 140px;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+/* compare */
+.cmpgrid{display:grid;gap:10px}
+.cmprow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.cmprow .lbl{font-weight:800;font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:6px}
+.cbar{display:grid;grid-template-columns:78px 1fr auto;gap:8px;align-items:center;font-size:14px;margin:6px 0;min-height:24px}
+.cbar .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbar .tr{height:12px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.cbar .tr i{display:block;height:100%;border-radius:0 6px 6px 0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.cbar .vv{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13.5px}
+.win-star{color:var(--pri)}
+.cbar.best .nm::after{content:" \2605";color:var(--pri)}
+.cmphead{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:center}
+.slot .sdot{width:16px;height:16px;border-radius:50%}
+/* table */
+.kv{width:100%;border-collapse:collapse;font-size:15px}
+.kv th,.kv td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.kv th{color:var(--muted);font-weight:700;width:42%}
+.kv tr:last-child th,.kv tr:last-child td{border-bottom:0}
+/* chart */
+.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--muted);font-size:11px;font-family:var(--font)}
+.chart .b{fill:var(--acc)}
+.chart .b:hover,.chart .b:focus{fill:var(--pri);outline:none}
+.tip-pop{font-size:14px;font-weight:700;min-height:22px}
+/* checklist */
+.cl{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);min-height:52px;cursor:pointer}
+.cl:last-child{border-bottom:0}
+.cl input{width:24px;height:24px;accent-color:var(--ok);flex:none}
+.cl.done span{color:var(--muted);text-decoration:line-through}
+.sos{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;min-height:64px}
+.sos .n{background:var(--due);color:#fff;border-radius:14px;min-width:68px;height:48px;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.empty{text-align:center;padding:26px 10px}
+.empty .carbox{max-width:260px;margin:0 auto 10px;opacity:.9}
+.morelist .rowcard .mono{background:var(--bg2);color:var(--pri)}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.tipcheck{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;min-height:48px}
+.tipcheck:last-child{border-bottom:0}
+.tipcheck input{width:22px;height:22px;margin-top:1px;accent-color:var(--acc);flex:none}
+.badge-note{border-left:4px solid var(--soon);background:var(--soonSoft);padding:10px 12px;border-radius:10px;font-size:14px}
+.ok-note{border-left:4px solid var(--ok);background:var(--okSoft);padding:10px 12px;border-radius:10px;font-size:14px}
+.fadein{animation:fade .35s ease both}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.stagger>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.04s}.stagger>*:nth-child(3){animation-delay:.08s}.stagger>*:nth-child(4){animation-delay:.12s}.stagger>*:nth-child(5){animation-delay:.16s}.stagger>*:nth-child(6){animation-delay:.2s}.stagger>*:nth-child(n+7){animation-delay:.24s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes driveIn{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideIn{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:370px){h1{font-size:25px}.quick{gap:8px}.qc{padding:12px}.qc .v{font-size:20px}.ring{width:104px;height:104px}.cbar{grid-template-columns:64px 1fr auto}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div id="sheet" class="sheet-wrap" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Dialog"><div class="grab"></div><div id="sheetBody"></div></div></div>
+<div id="toast" class="toast" role="status"></div>
+<canvas id="confetti" width="0" height="0" aria-hidden="true"></canvas>
+<script>
+/* ================= DATA ================= */
+/* Rules: numbers come from the listed sources. null = not verified (app says "check door sticker / owner's manual").
+   Values can be a number or [low, high] range. Levels: pw = PakWheels listing; reported = Pakistani owners quoting door sticker/manual;
+   ref = official/guide figure from another country for the same tyre size or engine; official = maker's owner's manual. */
+const PW = s => 'https://www.pakwheels.com/new-cars/' + s + '/';
+const PRICE_SEEN = 'Dec 2026';
+const BRANDS = [
+  {id:'suzuki', name:'Suzuki', c:'#2563c9'},
+  {id:'honda', name:'Honda', c:'#d6332b'},
+  {id:'toyota', name:'Toyota', c:'#c81e3a'},
+  {id:'kia', name:'Kia', c:'#1d2433'},
+  {id:'hyundai', name:'Hyundai', c:'#1b4e8c'},
+  {id:'changan', name:'Changan', c:'#2b6fd6'},
+  {id:'haval', name:'Haval', c:'#7a2b2b'}
+];
+const S_SWIFT_COST = {t:'PakWheels: 5-Year Cost of Ownership, Swift GLX CVT (Jun 2025)', u:'https://www.pakwheels.com/blog/?p=210736'};
+const S_ALTO_COST = {t:'PakWheels: 5-Year Cost of Ownership, Alto VXR (Jun 2025)', u:'https://www.pakwheels.com/blog/5-year-cost-of-ownership-suzuki-alto-vxr-upgraded-model/'};
+const S_YARIS_COST = {t:'PakWheels: What Toyota Yaris costs over 5 years (Jun 2025)', u:'https://www.pakwheels.com/blog/?p=210366'};
+const S_COROLLA_COST = {t:'PakWheels: What Toyota Corolla costs over 5 years', u:'https://www.pakwheels.com/blog/what-toyota-corolla-truly-costs-over-5-years-of-ownership-in-pakistan'};
+const S_DISC26 = {t:'Gari.pk: 5 cars discontinued in Pakistan in 2026', u:'https://www.gari.pk/news/5-cars-discontinued-in-pakistan-in-2026-5607/'};
+const S_DAWN_WR = {t:'Dawn: Suzuki pulls the plug on WagonR, Ravi (Mar 2025)', u:'https://dawn.com/news/1898151/suzuki-pulls-the-plug-on-wagonr-ravi'};
+
+const CARS = [
+ /* ---------- SUZUKI ---------- */
+ {id:'alto', brand:'suzuki', name:'Alto', gen:'660cc (8th gen)', years:[2019,2026], body:'hatch', status:'On sale',
+  gears:['MT','AGS'], variants:[{n:'VXR Upgraded',tx:'MT',cc:658,p:2994861},{n:'VXR AGS Upgraded',tx:'AGS',cc:658,p:3166480},{n:'VXL AGS Upgraded',tx:'AGS',cc:658,p:3326446}],
+  cc:658, hp:39, tq:56, tank:27, tyre:'145/80 R13', kerb:[650,670], gc:170, avg:[16,22], city:18, hwy:22, seats:4, airbags:2, abs:'AGS variants (PakWheels is unclear for VXR)', fuel:'Petrol', drive:'chain',
+  tp:null, tpNote:'Owners on PakWheels quote different numbers. Use the sticker on your driver door pillar.',
+  oil:{grade:'0W-16 or 0W-20 (Japanese manual, as quoted by an owner). The dealer Urdu manual was quoted as 10W-40.', qty:'About 2.6 to 2.7 L with filter (owner-quoted)', lvl:'reported', src:'https://www.pakwheels.com/forums/t/alto-2025-engine-oil-confusion-first-service-concern/3017707'},
+  svc:{oil:{km:5000, note:'PakWheels cost study uses 5,000 km'}, tyres:{km:55000, note:'PakWheels cost study: stock tyres about 55,000 km'}},
+  tips:['AGS: lift your foot a little when the gear changes. It shifts more smoothly.','Small engine: keep the AC filter clean so the AC stays cold.','Do not overload. It is a 4-seat car.'],
+  src:[{t:'PakWheels: Suzuki Alto specs & prices',u:PW('suzuki/alto')},S_ALTO_COST]},
+ {id:'cultus', brand:'suzuki', name:'Cultus', gen:'3rd gen', years:[2017,2026], body:'hatch', status:'On sale (VXL manual only; VXR and AGS stopped Sep 2026)',
+  gears:['MT','AGS'], variants:[{n:'VXR',tx:'MT',cc:998},{n:'VXL',tx:'MT',cc:998,p:4359160},{n:'Auto Gear Shift (AGS)',tx:'AGS',cc:998}],
+  cc:998, hp:67, tq:90, tank:35, tyre:'165/65 R14', kerb:[785,795], gc:145, avg:[16,18], city:14, hwy:18, seats:5, airbags:2, abs:'VXL', fuel:'Petrol', drive:'chain',
+  tp:{f:36, r:33, lvl:'reported', note:'Owners quote the door sticker: 36 front, 33 rear at normal load (38/38 at heavy load).', src:'https://www.pakwheels.com/forums/t/new-suzuki-cultus-vxl-2018-owners-review/753295?page=62'},
+  oil:null, svc:{},
+  tips:['Low ground clearance (145 mm). Go slow on speed breakers.','3-cylinder engine: a little shake at idle is normal.'],
+  src:[{t:'PakWheels: Suzuki Cultus specs & prices',u:PW('suzuki/cultus')},S_DISC26]},
+ {id:'wagonr', brand:'suzuki', name:'Wagon R', gen:'Pakistan model', years:[2014,2025], body:'hatch', status:'Stopped in 2025',
+  gears:['MT','AGS'], variants:[{n:'VXR',tx:'MT',cc:998},{n:'VXL',tx:'MT',cc:998},{n:'AGS',tx:'AGS',cc:998}],
+  cc:998, hp:67, tq:90, tank:35, tyre:'145/80 R13', kerb:[820,835], gc:170, avg:[14,18], city:14, hwy:17, seats:5, airbags:'AGS: 1', abs:'AGS', fuel:'Petrol', drive:'chain',
+  tp:null, oil:null, svc:{},
+  tips:['Tall body: drive slower in strong side winds on the motorway.','Parts are easy to find even after production stopped.'],
+  src:[{t:'PakWheels: Suzuki Wagon R specs',u:PW('suzuki/wagon-r')},S_DAWN_WR]},
+ {id:'swift', brand:'suzuki', name:'Swift', gen:'2022 model', years:[2022,2026], body:'hatch', status:'On sale',
+  gears:['MT','CVT'], variants:[{n:'GL Manual',tx:'MT',cc:1197,p:4460160},{n:'GL CVT',tx:'CVT',cc:1197,p:4605600},{n:'GLX CVT',tx:'CVT',cc:1197,p:4766190}],
+  cc:1197, hp:82, tq:113, tank:37, tyre:'185/55 R16', kerb:[865,905], gc:160, avg:[14,18], city:[12,14], hwy:[15,18], seats:5, airbags:[4,6], abs:true, fuel:'Petrol', drive:'chain',
+  tp:{f:36, r:32, lvl:'ref', note:'UK tyre site value for a Swift on 185/55 R16. Pakistani cars may differ.', src:'https://www.puretyre.co.uk/tyre-information/vehicle-index/suzuki/swift/2023/185-55r16/'},
+  oil:{grade:'0W-20 (Suzuki Ecstar 0W-20 is sold for the Swift). 5W-30 is also listed abroad.', qty:'About 3.3 L, plus 0.2 L for the filter (reference figure)', lvl:'ref', src:'https://cararac.com/engine_oil/suzuki/swift.html'},
+  svc:{oil:{km:6000, note:'PakWheels cost study: oil + filter every 6,000 km'}, air:{km:10000, note:'PakWheels cost study: 10,000 km'}, gear:{km:60000, note:'PakWheels cost study: CVT fluid at about 60,000 km'}, cool:{km:100000, mo:60, note:'PakWheels cost study: 100,000 km or 5 years'}},
+  tips:['CVT: press the pedal smoothly. Hard starts waste fuel.','PakWheels lists 6 airbags in one table and 4 in another. Check your variant.'],
+  src:[{t:'PakWheels: Suzuki Swift specs & prices',u:PW('suzuki/swift')},S_SWIFT_COST,{t:'Daraz: Suzuki Ecstar 0W-20 listing',u:'https://www.daraz.pk/products/suzuki-genuine-engine-oil-ecstar-f9000-sp-0w20-31-litres-best-grade-genuine-oil-for-suzuki-swift-alto-cultus-vitara-ciaz-and-other-new-cars-i486130193.html'}]},
+ {id:'every', brand:'suzuki', name:'Every', gen:'660cc van', years:[2024,2026], body:'van', status:'On sale',
+  gears:['MT'], variants:[{n:'VXR',tx:'MT',cc:658,p:2965200},{n:'VX',tx:'MT',cc:658}],
+  cc:658, hp:43, tq:58, tank:37, tyre:'145/80 R12', kerb:900, gc:150, avg:[16,18], city:null, hwy:null, seats:4, airbags:2, abs:true, fuel:'Petrol', drive:null,
+  tp:null, oil:null, svc:{},
+  tips:['Load changes tyre pressure needs. Check the sticker for full-load values.','Engine is under the seat. Keep the area clean and dry.'],
+  src:[{t:'PakWheels: Suzuki Every specs & price',u:PW('suzuki/every')},S_DAWN_WR]},
+ {id:'bolan', brand:'suzuki', name:'Bolan', gen:'Carry van', years:[1988,2024], body:'van', status:'Stopped Oct 2024',
+  gears:['MT'], variants:[{n:'VX Euro II',tx:'MT',cc:796},{n:'VX Euro II AC',tx:'MT',cc:796},{n:'Cargo Van Euro II',tx:'MT',cc:796}],
+  cc:796, hp:37, tq:62, tank:36, tyre:null, kerb:null, gc:140, avg:[12,14], city:12, hwy:[13,14], seats:null, airbags:0, abs:false, fuel:'Petrol', drive:'belt',
+  tp:null, oil:null, svc:{},
+  tips:['No airbags or ABS. Keep a safe gap and slow speed.','Old engine design with a timing belt. Ask your mechanic when it was last changed.'],
+  src:[{t:'PakWheels: Suzuki Bolan specs',u:PW('suzuki/bolan')},S_DAWN_WR]},
+ {id:'ravi', brand:'suzuki', name:'Ravi', gen:'Pickup', years:[2011,2025], body:'pickup', status:'Stopped in 2025',
+  gears:['MT'], variants:[{n:'Euro II',tx:'MT',cc:796},{n:'Deckless',tx:'MT',cc:796}],
+  cc:796, hp:37, tq:[56,62], tank:36, tyre:'145/70 R12', kerb:null, gc:[140,170], avg:[12,16], city:null, hwy:null, seats:2, airbags:0, abs:false, fuel:'Petrol', drive:'belt',
+  tp:null, oil:null, svc:{},
+  tips:['Never overload. Brakes and tyres wear much faster.','Timing belt engine: ask your mechanic when it was last changed.'],
+  src:[{t:'PakWheels: Suzuki Ravi specs',u:PW('suzuki/ravi')},S_DAWN_WR]},
+ {id:'mehran', brand:'suzuki', name:'Mehran', gen:'800cc', years:[1989,2019], body:'sedan', status:'Stopped in 2019',
+  gears:['MT'], variants:[{n:'VX / VXR',tx:'MT',cc:796}],
+  cc:796, hp:39, tq:59, tank:30, tyre:'145/70 R12', kerb:null, gc:160, avg:[13,18], city:null, hwy:null, seats:5, airbags:0, abs:false, fuel:'Petrol', drive:'belt',
+  tp:null, oil:null, svc:{},
+  tips:['No airbags or ABS. Drive gently and keep a big gap.','Timing belt engine: ask your mechanic when it was last changed.'],
+  src:[{t:'PakWheels: Suzuki Mehran specs',u:PW('suzuki/mehran')}]},
+ /* ---------- HONDA ---------- */
+ {id:'city', brand:'honda', name:'City', gen:'7th gen (GN)', years:[2021,2026], body:'sedan', status:'On sale',
+  gears:['CVT','MT'], variants:[{n:'1.2L CVT',tx:'CVT',cc:1199,p:4737000},{n:'1.5L Aspire CVT',tx:'CVT',cc:1497,p:6069000},{n:'1.5L Aspire S CVT',tx:'CVT',cc:1497,p:6149000}],
+  cc:[1199,1497], hp:[88,118], tq:[110,145], tank:40, tyre:'175/65 R15', kerb:1178, gc:172, avg:[11,16], city:[10,13], hwy:16, seats:5, airbags:2, abs:true, fuel:'Petrol', drive:'chain',
+  tp:null, oil:null, svc:{},
+  tips:['CVT: smooth pedal = better mileage.','1.2 engine feels slow on hills with full load. Plan overtakes early.'],
+  src:[{t:'PakWheels: Honda City specs & prices',u:PW('honda/city')}]},
+ {id:'city6', brand:'honda', name:'City', gen:'6th gen', years:[2009,2021], body:'sedan', status:'Stopped in 2021',
+  gears:['MT','AT'], variants:[{n:'1.3 i-VTEC',tx:'MT',cc:1339},{n:'1.3 i-VTEC Prosmatec',tx:'AT',cc:1339},{n:'1.5 i-VTEC',tx:'MT',cc:1497},{n:'1.5 i-VTEC Prosmatec',tx:'AT',cc:1497},{n:'Aspire 1.5',tx:'MT',cc:1497},{n:'Aspire Prosmatec 1.5',tx:'AT',cc:1497}],
+  cc:[1339,1497], hp:[100,120], tq:[128,145], tank:42, tyre:'175/65 R15', kerb:[1100,1155], gc:160, avg:[11,15], city:[12,16], hwy:null, seats:5, airbags:null, abs:true, fuel:'Petrol', drive:'chain',
+  tp:{f:32, r:30, lvl:'reported', note:'Owners of a 2015 City quote the door panel: 32 front, 30 rear.', src:'https://www.pakwheels.com/forums/t/tyre-pressure/257401'},
+  oil:null, svc:{},
+  tips:['Prosmatec (AT): change gearbox oil on time. Old oil makes shifts rough.'],
+  src:[{t:'PakWheels: Honda City 2009-2021',u:PW('honda/city/2009-2021')}]},
+ {id:'civic', brand:'honda', name:'Civic', gen:'11th gen', years:[2022,2026], body:'sedan', status:'On sale',
+  gears:['CVT'], variants:[{n:'Standard',tx:'CVT',cc:1498,p:8499000},{n:'Oriel',tx:'CVT',cc:1498,p:8834000},{n:'RS',tx:'CVT',cc:1498,p:10100000}],
+  cc:1498, hp:[127,176], tq:[180,220], tank:47, tyre:'215/55 R16', kerb:1396, gc:154, avg:[11,14], city:null, hwy:null, seats:5, airbags:2, abs:true, fuel:'Petrol', drive:'chain',
+  tp:null, oil:null, svc:{},
+  tips:['Low car (154 mm). Cross speed breakers at an angle and slowly.','RS turbo: let the engine idle a few seconds after a hard drive.'],
+  src:[{t:'PakWheels: Honda Civic specs & prices',u:PW('honda/civic')}]},
+ {id:'civic10', brand:'honda', name:'Civic', gen:'10th gen', years:[2016,2022], body:'sedan', status:'Stopped in 2022',
+  gears:['CVT'], variants:[{n:'1.8 i-VTEC CVT',tx:'CVT',cc:1799},{n:'Oriel 1.8 i-VTEC CVT',tx:'CVT',cc:1799},{n:'1.5 Turbo RS',tx:'CVT',cc:1498}],
+  cc:[1498,1799], hp:[138,170], tq:[169,220], tank:[46,47], tyre:'215/55 R16', kerb:null, gc:[126,153], avg:[10,15], city:null, hwy:null, seats:5, airbags:2, abs:null, fuel:'Petrol', drive:'chain',
+  tp:null, oil:null, svc:{}, hpNote:'Converted from PakWheels kW: 1.8 = 103 kW, 1.5 turbo = 127 kW.',
+  tips:['Low ground clearance. Take care on broken roads.'],
+  src:[{t:'PakWheels: Honda Civic 2016-2022',u:'https://pakwheels.com/new-cars/honda/civic/2016-2022'}]},
+ {id:'brv', brand:'honda', name:'BR-V', gen:'1st gen', years:[2017,2026], body:'suv', status:'Stopped Sep 2026',
+  gears:['CVT'], variants:[{n:'i-VTEC S',tx:'CVT',cc:1497}],
+  cc:1497, hp:118, tq:145, tank:42, tyre:'195/60 R16', kerb:1240, gc:201, avg:[12,15], city:12, hwy:15, seats:7, airbags:2, abs:true, fuel:'Petrol', drive:'chain',
+  tp:null, oil:null, svc:{},
+  tips:['7 seats: with a full car, add air as the door sticker says for full load.'],
+  src:[{t:'PakWheels: Honda BR-V specs',u:PW('honda/br-v')},S_DISC26]},
+ {id:'hrv', brand:'honda', name:'HR-V', gen:'Current model', years:[2022,2026], body:'suv', status:'On sale',
+  gears:['CVT','HEV'], variants:[{n:'VTi-S',tx:'CVT',cc:1498,p:7299000},{n:'VTi',tx:'CVT',cc:1498,p:7549000},{n:'e:HEV',tx:'HEV',cc:1498,p:9299000}],
+  cc:1498, hp:[105,119], tq:[127,145], tank:40, tyre:'215/60 R17', kerb:[1267,1380], gc:196, avg:[12,15], city:null, hwy:null, seats:5, airbags:'e:HEV: 6', abs:true, fuel:'Petrol / Hybrid', drive:'chain',
+  tp:null, oil:null, svc:{},
+  tips:['e:HEV: gentle starts let the car use the electric motor more.'],
+  src:[{t:'PakWheels: Honda HR-V specs & prices',u:PW('honda/hr-v')}]},
+ /* ---------- TOYOTA ---------- */
+ {id:'corolla', brand:'toyota', name:'Corolla Altis', gen:'11th gen', years:[2014,2026], body:'sedan', status:'On sale',
+  gears:['MT','CVT'], variants:[{n:'Altis X Manual 1.6',tx:'MT',cc:1598,p:6099000},{n:'Altis 1.6 X CVT-i',tx:'CVT',cc:1598,p:6699000},{n:'Altis X CVT-i 1.8',tx:'CVT',cc:1798,p:7029000},{n:'Altis 1.6 X CVT-i Special Edition',tx:'CVT',cc:1598,p:7339000},{n:'Altis Grande X CVT-i 1.8 (Black)',tx:'CVT',cc:1798,p:7709000},{n:'Altis Grande X CVT-i 1.8 (Chestnut)',tx:'CVT',cc:1798,p:7749000}],
+  cc:[1598,1798], hp:[120,138], tq:[154,173], tank:55, tyre:'205/55 R16', kerb:1275, gc:175, avg:[10,14], city:null, hwy:null, seats:5, airbags:2, abs:true, fuel:'Petrol', drive:'chain',
+  avgNote:'PakWheels: 1.6 about 12-14 km/l, 1.8 about 10-12 km/l.', note:'Older GLi and XLi variants were also sold. Check your own car papers.',
+  tp:{f:33, r:33, lvl:'reported', note:'A 2018 Altis owner quotes 33 psi on the door sticker (205/55 R16). An Australian guide also lists 33/33 for this size.', src:'https://pakwheels.com/forums/t/recommended-air-pressure-in-215-55-r16/1153851'},
+  oil:{grade:'0W-20 (1.8 engine, reference)', qty:'About 4.2 L (1.8 engine, reference)', lvl:'ref', src:'https://cararac.com/engine_oil/toyota/corolla.html'},
+  svc:{battery:{mo:42, note:'PakWheels: battery every 3 to 4 years in Pakistan'}},
+  tips:['Keep tyres at sticker pressure. Many owners run them too low.','CVT-i: smooth pedal, no sudden kick-down.'],
+  src:[{t:'PakWheels: Toyota Corolla specs & prices',u:PW('toyota/corolla')},S_COROLLA_COST,{t:'CarsGuide: Corolla 2017 tyre pressure (Australia)',u:'https://www.carsguide.com.au/toyota/corolla/tyre-pressure/2017'}]},
+ {id:'yaris', brand:'toyota', name:'Yaris', gen:'Sedan', years:[2020,2026], body:'sedan', status:'On sale',
+  gears:['MT','CVT'], variants:[{n:'GLI MT 1.3',tx:'MT',cc:1329,p:4649000},{n:'GLI CVT 1.3',tx:'CVT',cc:1329,p:4809000},{n:'ATIV MT 1.3',tx:'MT',cc:1329,p:4829000},{n:'ATIV CVT 1.3',tx:'CVT',cc:1329,p:5719000},{n:'ATIV X CVT 1.5 (Beige)',tx:'CVT',cc:1496,p:5999000},{n:'ATIV X CVT 1.5 (Black)',tx:'CVT',cc:1496,p:6049000}],
+  cc:[1329,1496], hp:[98,106], tq:[123,140], tank:42, tyre:'185/60 R15', kerb:[1135,1145], gc:175, avg:[12,16], city:[12,14], hwy:[15,16], seats:5, airbags:3, abs:true, fuel:'Petrol', drive:'chain',
+  tp:{f:33, r:33, lvl:'ref', note:'Australian guide value for a Yaris on 185/60 R15. Pakistani cars may differ.', src:'https://www.carsguide.com.au/toyota/yaris/tyre-pressure'},
+  oil:{grade:'0W-20 (said to be the official grade)', qty:null, lvl:'reported', src:'https://dnd.com.pk/cars-in-pakistan/best-engine-oil-for-toyota-yaris-in-pakistan/'},
+  svc:{oil:{km:5000, note:'Article says the owner manual asks for 5,000 km'}, tyres:{km:50000, note:'PakWheels cost study: tyres about 50,000 km'}},
+  tips:['Light, easy car. Correct tyre pressure gives the best mileage.'],
+  src:[{t:'PakWheels: Toyota Yaris specs & prices',u:PW('toyota/yaris')},S_YARIS_COST]},
+ {id:'cross', brand:'toyota', name:'Corolla Cross', gen:'Current model', years:[2023,2026], body:'suv', status:'On sale',
+  gears:['CVT','HEV'], variants:[{n:'1.8',tx:'CVT',cc:1798,p:7235000},{n:'1.8 X',tx:'CVT',cc:1798,p:7935000},{n:'1.8 HEV',tx:'HEV',cc:1798,p:9299000},{n:'1.8 HEV X',tx:'HEV',cc:1798,p:9729000}],
+  cc:1798, hp:[96,138], tq:[142,172], tank:[36,47], tyre:'215/60 R17', kerb:[1325,1385], gc:161, avg:[12,15], city:null, hwy:null, seats:5, airbags:7, abs:true, fuel:'Petrol / Hybrid', drive:'chain',
+  hpNote:'Petrol 138 hp / 172 Nm. Hybrid engine 96 hp / 142 Nm (PakWheels).',
+  tp:null, oil:null, svc:{},
+  tips:['Hybrid: brake early and gently. The car charges its battery while slowing.'],
+  src:[{t:'PakWheels: Toyota Corolla Cross specs & prices',u:PW('toyota/corolla-cross')}]},
+ {id:'fortuner', brand:'toyota', name:'Fortuner', gen:'2nd gen', years:[2016,2026], body:'suv', status:'On sale',
+  gears:['AT'], variants:[{n:'2.7 G (petrol)',tx:'AT',cc:2694,p:12435000},{n:'2.7 V (petrol)',tx:'AT',cc:2694,p:14935000},{n:'2.8 Sigma 4 (diesel)',tx:'AT',cc:2755,p:18539000},{n:'Legender (diesel)',tx:'AT',cc:2755,p:19569000},{n:'GR-S (diesel)',tx:'AT',cc:2755,p:20499000}],
+  cc:[2694,2755], hp:[164,201], tq:[245,500], tank:80, tyre:'265/60 R18', kerb:[1850,2100], gc:279, avg:[8,11], city:[8,9], hwy:[9,11], seats:7, airbags:3, abs:true, fuel:'Petrol / Diesel', drive:'chain',
+  hpNote:'Petrol 2.7: 122 kW, 245 Nm. Diesel 2.8: 150 kW, 500 Nm (PakWheels).',
+  tp:null, oil:null, svc:{},
+  tips:['Diesel: use clean fuel from busy pumps. Change the fuel filter as the manual says.','Heavy car: brakes and tyres cost more. Check them often.'],
+  src:[{t:'PakWheels: Toyota Fortuner specs & prices',u:PW('toyota/fortuner')}]},
+ {id:'hilux', brand:'toyota', name:'Hilux Revo', gen:'8th gen', years:[2016,2026], body:'pickup', status:'On sale',
+  gears:['MT','AT'], variants:[{n:'Hilux E',tx:'MT',cc:2755,p:11379000},{n:'Revo G 2.8',tx:'MT',cc:2755,p:12329000},{n:'Revo G Automatic 2.8',tx:'AT',cc:2755,p:12939000},{n:'Revo V Automatic 2.8',tx:'AT',cc:2755,p:14279000},{n:'Revo Rocco',tx:'AT',cc:2755,p:14869000},{n:'Revo GR-S',tx:'AT',cc:2755,p:15839000}],
+  cc:2755, hp:201, tq:[420,500], tank:80, tyre:'265/60 R18', kerb:[1990,2060], gc:310, avg:[8,13], city:null, hwy:null, seats:5, airbags:[2,3], abs:true, fuel:'Diesel', drive:'chain',
+  tp:{f:29, r:29, lvl:'ref', note:'Toyota UK value for a Hilux on 265/60 R18 (normal load). Load in the back needs more air. Check your sticker.', src:'https://mag.toyota.co.uk/toyota-tyre-pressure-and-size-guide'},
+  oil:null, svc:{},
+  tips:['With load in the back, use the full-load tyre pressure from the sticker.','Diesel: let the engine idle a few seconds before switching off after a long drive.'],
+  src:[{t:'PakWheels: Toyota Hilux specs & prices',u:PW('toyota/hilux')},{t:'Toyota UK: tyre pressure and size guide',u:'https://mag.toyota.co.uk/toyota-tyre-pressure-and-size-guide'}]},
+ /* ---------- KIA ---------- */
+ {id:'picanto', brand:'kia', name:'Picanto', gen:'3rd gen', years:[2019,2026], body:'hatch', status:'Stopped Aug 2026',
+  gears:['MT','AT'], variants:[{n:'1.0 MT',tx:'MT',cc:998},{n:'1.0 AT',tx:'AT',cc:998}],
+  cc:998, hp:68, tq:94, tank:35, tyre:'165/60 R14', kerb:[840,860], gc:152, avg:[12,15], city:null, hwy:null, seats:5, airbags:2, abs:true, fuel:'Petrol', drive:'chain',
+  tp:null,
+  oil:{grade:'Kia manual: 0W-20 for most markets; 5W-30 for the Middle East and some hot markets', qty:'2.9 L drain and refill (1.0 MPI)', lvl:'official', src:'https://ownersmanual.kia.com/full_webhelp/JA/2025/en_GB/topics/chapter9_7.html'},
+  svc:{},
+  tips:['Brake fluid type: DOT-4 (Kia manual).','Kia stopped the Picanto in Aug 2026. Dealers still service it.'],
+  src:[{t:'PakWheels: Kia Picanto specs',u:PW('kia/picanto')},{t:'Kia owner manual: lubricants and capacities (Picanto)',u:'https://ownersmanual.kia.com/full_webhelp/JA/2025/en_GB/topics/chapter9_7.html'},S_DISC26]},
+ {id:'stonic', brand:'kia', name:'Stonic', gen:'1.0 Turbo', years:[2026,2026], body:'suv', status:'On sale',
+  gears:['DCT'], variants:[{n:'Turbo X',tx:'DCT',cc:998,p:5499000},{n:'Turbo S',tx:'DCT',cc:998,p:5899000}],
+  cc:998, hp:99, tq:172, tank:45, tyre:'195/55 R16 (X), 205/55 R17 (S)', kerb:1240, gc:[165,183], avg:[16,19], city:null, hwy:null, seats:5, airbags:6, abs:true, fuel:'Petrol', drive:null,
+  avgNote:'PakWheels says there is no reliable local figure yet for this engine.',
+  tp:null, oil:null, svc:{},
+  tips:['DCT gearbox: in slow traffic, wait and move in one go. Long creeping heats the clutch.','Turbo: use good fuel and change oil on time.'],
+  src:[{t:'PakWheels: Kia Stonic specs & prices',u:PW('kia/stonic')}]},
+ {id:'sportage', brand:'kia', name:'Sportage', gen:'QL (2.0)', years:[2019,2026], body:'suv', status:'Check with dealer',
+  gears:['AT'], variants:[{n:'Alpha',tx:'AT',cc:1999},{n:'FWD',tx:'AT',cc:1999},{n:'AWD',tx:'AT',cc:1999},{n:'Black Limited Edition',tx:'AT',cc:1999}],
+  cc:1999, hp:155, tq:196, tank:[62,64], tyre:'225/55 R18', kerb:[1544,1729], gc:172, avg:[10,12], city:null, hwy:null, seats:5, airbags:2, abs:null, fuel:'Petrol', drive:'chain',
+  tp:{f:35, r:35, lvl:'ref', note:'Australian placard guide for the 2020 Sportage (all sizes). Pakistani cars may differ.', src:'https://www.carsguide.com.au/kia/sportage/tyre-pressure/2020'},
+  oil:null, svc:{},
+  tips:['AWD model: keep all four tyres the same brand and wear.'],
+  src:[{t:'PakWheels: Kia Sportage specs',u:PW('kia/sportage')},{t:'CarsGuide: Sportage 2020 tyre pressure (Australia)',u:'https://www.carsguide.com.au/kia/sportage/tyre-pressure/2020'}]},
+ {id:'sorento', brand:'kia', name:'Sorento', gen:'Current model', years:[2021,2026], body:'suv', status:'On sale',
+  gears:['AT','HEV'], variants:[{n:'3.5 FWD',tx:'AT',cc:3470,p:13649000},{n:'1.6T HEV FWD',tx:'HEV',cc:1598,p:15499000},{n:'1.6T HEV AWD',tx:'HEV',cc:1598,p:15499000},{n:'1.6T AWD PHEV',tx:'HEV',cc:1598,p:16499000}],
+  cc:[1598,3470], hp:[238,269], tq:[331,367], tank:[47,67], tyre:'235/60 R18', kerb:[1909,2210], gc:[174,176], avg:[8,18], city:null, hwy:null, seats:[5,7], airbags:6, abs:null, fuel:'Petrol / Hybrid', drive:null,
+  avgNote:'PakWheels: V6 about 8-10 km/l, hybrids about 12-18 km/l.', hpNote:'PakWheels text: 3.5 V6 269 hp / 331 Nm; 1.6 hybrid 238 hp / 367 Nm combined.',
+  tp:null, oil:null, svc:{},
+  tips:['Hybrid: smooth driving keeps the car in electric mode longer.'],
+  src:[{t:'PakWheels: Kia Sorento specs & prices',u:PW('kia/sorento')}]},
+ /* ---------- HYUNDAI ---------- */
+ {id:'elantra', brand:'hyundai', name:'Elantra Hybrid', gen:'Current model', years:[2024,2026], body:'sedan', status:'On sale',
+  gears:['HEV'], variants:[{n:'Elantra Hybrid',tx:'HEV',cc:1580,p:10761000}],
+  cc:1580, hp:139, tq:264, tank:42, tyre:'205/55 R16', kerb:1385, gc:150, avg:[19,24], city:null, hwy:null, seats:5, airbags:2, abs:true, fuel:'Hybrid', drive:null,
+  hpNote:'Combined figure from PakWheels text (engine alone: 104 hp / 147 Nm).',
+  tp:null, oil:null, svc:{},
+  tips:['6-speed DCT hybrid: gentle starts let the motor do the work.'],
+  src:[{t:'PakWheels: Hyundai Elantra specs & price',u:PW('hyundai/elantra')}]},
+ {id:'tucson', brand:'hyundai', name:'Tucson Hybrid', gen:'Current model', years:[2025,2026], body:'suv', status:'On sale',
+  gears:['HEV'], variants:[{n:'Hybrid Smart',tx:'HEV',cc:1598,p:12202000},{n:'Hybrid Signature',tx:'HEV',cc:1598,p:13300000}],
+  cc:1598, hp:178, tq:265, tank:52, tyre:'235/60 R18', kerb:[1741,1801], gc:181, avg:[14,17], city:null, hwy:null, seats:5, airbags:6, abs:null, fuel:'Hybrid', drive:null,
+  tp:null, oil:null, svc:{}, tips:['Hybrid: brake early and smoothly to recharge the battery.'],
+  src:[{t:'PakWheels: Hyundai Tucson specs & prices',u:PW('hyundai/tucson')}]},
+ {id:'sonata', brand:'hyundai', name:'Sonata', gen:'Current model', years:[2021,2026], body:'sedan', status:'On sale',
+  gears:['AT'], variants:[{n:'Sonata 2.5',tx:'AT',cc:2497,p:11545000},{n:'N Line 2.5 Turbo',tx:'AT',cc:2497,p:16521000}],
+  cc:2497, hp:[180,290], tq:[232,422], tank:60, tyre:'235/45 R18', kerb:[1415,1675], gc:[135,155], avg:[9,13], city:null, hwy:null, seats:5, airbags:6, abs:true, fuel:'Petrol', drive:null,
+  tp:null, oil:null, svc:{}, tips:['Low-profile tyres: avoid potholes. Rims bend easily.'],
+  src:[{t:'PakWheels: Hyundai Sonata specs & prices',u:PW('hyundai/sonata')}]},
+ /* ---------- CHANGAN ---------- */
+ {id:'alsvin', brand:'changan', name:'Alsvin', gen:'Current model', years:[2021,2026], body:'sedan', status:'On sale',
+  gears:['MT','DCT'], variants:[{n:'1.3L MT Comfort',tx:'MT',cc:1370,p:4189000},{n:'1.5L DCT Lumiere',tx:'DCT',cc:1480,p:4899000},{n:'Black Edition',tx:'DCT',cc:1480,p:4999000}],
+  cc:[1370,1480], hp:[99,105], tq:[135,145], tank:40, tyre:'185/55 R15', kerb:[1100,1120], gc:151, avg:[12,18], city:null, hwy:null, seats:5, airbags:2, abs:'1.3 MT listed', fuel:'Petrol', drive:null,
+  tp:null, oil:null, svc:{}, tips:['DCT: in slow traffic, leave a gap and move in one go.'],
+  src:[{t:'PakWheels: Changan Alsvin specs & prices',u:PW('changan/alsvin')}]},
+ {id:'oshan', brand:'changan', name:'Oshan X7', gen:'Current model', years:[2022,2026], body:'suv', status:'On sale',
+  gears:['DCT'], variants:[{n:'Comfort',tx:'DCT',cc:1499,p:7949000},{n:'FutureSense',tx:'DCT',cc:1499,p:8099000},{n:'FutureSense 7 Seat',tx:'DCT',cc:1499,p:8449000},{n:'FutureSense 7 Seat Black Edition',tx:'DCT',cc:1499,p:8550000}],
+  cc:1499, hp:185, tq:300, tank:55, tyre:'225/55 R19', kerb:1551, gc:200, avg:[10,14], city:null, hwy:null, seats:[5,7], airbags:4, abs:true, fuel:'Petrol', drive:null,
+  tp:null, oil:null, svc:{}, tips:['Turbo engine: change oil on time and use the grade in your manual.'],
+  src:[{t:'PakWheels: Changan Oshan X7 specs & prices',u:PW('changan/oshan-x7')}]},
+ /* ---------- HAVAL ---------- */
+ {id:'h6', brand:'haval', name:'H6', gen:'Current model', years:[2022,2026], body:'suv', status:'On sale',
+  gears:['DCT','HEV'], variants:[{n:'1.5T',tx:'DCT',cc:1499,p:8923986},{n:'2.0T',tx:'DCT',cc:1998,p:10158617},{n:'PHEV FWD',tx:'HEV',cc:1499,p:10449000},{n:'PHEV',tx:'HEV',cc:1499,p:11295000},{n:'HEV',tx:'HEV',cc:1499,p:11523015},{n:'PHEV GT',tx:'HEV',cc:1499,p:11995000}],
+  cc:[1499,1998], hp:[182,240], tq:[275,530], tank:[55,61], tyre:'225/55 R19', kerb:[1770,1980], gc:[170,175], avg:[10,12], city:null, hwy:null, seats:5, airbags:6, abs:null, fuel:'Petrol / Hybrid', drive:null,
+  avgNote:'PakWheels: 1.5T about 10-12 km/l; HEV about 15-18 km/l in the city.', hpNote:'1.5T 182 hp, 2.0T 235 hp, HEV 240 hp (PakWheels).',
+  tp:null, oil:null, svc:{}, tips:['Big wheels: check tyre pressure every 2 weeks.'],
+  src:[{t:'PakWheels: Haval H6 specs & prices',u:PW('haval/h6')}]},
+ {id:'jolion', brand:'haval', name:'Jolion', gen:'Current model', years:[2023,2026], body:'suv', status:'On sale',
+  gears:['DCT','HEV'], variants:[{n:'1.5T',tx:'DCT',cc:1499,p:7796106},{n:'HEV',tx:'HEV',cc:1499,p:9116216}],
+  cc:1499, hp:[150,190], tq:[220,375], tank:55, tyre:'225/55 R18', kerb:[1431,1530], gc:168, avg:[10,16], city:null, hwy:null, seats:5, airbags:6, abs:true, fuel:'Petrol / Hybrid', drive:null,
+  tp:null, oil:null, svc:{}, tips:['HEV: gentle driving gives the best average.'],
+  src:[{t:'PakWheels: Haval Jolion specs & prices',u:PW('haval/jolion')}]}
+];
+
+const GEARS = {MT:'Manual', AT:'Automatic', CVT:'CVT automatic', AGS:'AGS (auto gear shift)', DCT:'DCT (dual clutch)', HEV:'Hybrid'};
+
+/* Maintenance items. km/mo are GENERAL defaults (clearly labelled in the app). Model values override them. */
+const ITEMS = [
+ {k:'oil', n:'Engine oil + filter', ic:'oil', w:25, km:5000, mo:6, sev:.8, gen:'General: many workshops in Pakistan use about 5,000 km. Synthetic oil can go longer if your manual allows.'},
+ {k:'air', n:'Engine air filter', ic:'filter', w:6, km:10000, mo:12, sev:.5, gen:'General: change about every 10,000 km. On dusty roads, clean it at every oil change.'},
+ {k:'ac', n:'AC (cabin) filter', ic:'fan', w:3, km:15000, mo:12, sev:.7, gen:'General: once a year. Sooner in dust or smog. A smelly or weak AC is a sign.'},
+ {k:'pads', n:'Brake pads', ic:'brake', w:15, km:40000, mo:null, sev:.8, gen:'General: often 30,000 to 50,000 km. Some CVT cars go up to about 50,000 km. City traffic wears them faster. Check them at every service.'},
+ {k:'bfluid', n:'Brake fluid', ic:'drop', w:6, km:null, mo:24, sev:1, gen:'General: every 2 years. Brake fluid takes in water over time.'},
+ {k:'tyres', n:'Tyres', ic:'tyre', w:12, km:45000, mo:60, sev:.9, gen:'General: about 40,000 to 55,000 km, or 5 years old, whichever comes first. Check for cracks.'},
+ {k:'battery', n:'Battery', ic:'battery', w:10, km:null, mo:30, sev:1, gen:'General: 2 to 3 years in Pakistan heat. Get it tested before summer and winter.'},
+ {k:'plugs', n:'Spark plugs', ic:'spark', w:6, km:40000, mo:null, sev:.9, gen:'General: normal plugs need change sooner; iridium plugs last much longer. Ask your dealer which type you have.', petrolOnly:true},
+ {k:'gear', n:'Gearbox oil', ic:'gear', w:8, km:60000, mo:null, sev:.8, gen:'General: about 40,000 to 60,000 km for CVT and automatic. Check your manual.'},
+ {k:'cool', n:'Coolant', ic:'thermo', w:6, km:100000, mo:60, sev:1, gen:'General: long-life coolant about 100,000 km or 5 years. Check the level every month.'},
+ {k:'belt', n:'Timing belt', ic:'belt', w:10, km:60000, mo:60, sev:1, gen:'General: belt engines need a new belt, often 60,000 to 100,000 km. A broken belt can damage the engine.', beltOnly:true},
+ {k:'align', n:'Wheel alignment + rotation', ic:'align', w:3, km:10000, mo:12, sev:1, gen:'General: every 10,000 km, or if the car pulls to one side.'},
+ {k:'wipers', n:'Wiper blades', ic:'wiper', w:2, km:null, mo:12, sev:1, gen:'General: once a year, before the monsoon.'}
+];
+
+const CHECKLIST = [
+ 'Tyre pressure, cold (spare tyre too)', 'Engine oil level on the dipstick', 'Coolant level in the tank', 'Brake fluid level',
+ 'Washer water', 'All lights and indicators', 'Wipers clean the glass well', 'Tyres: no cuts, cracks or bulges',
+ 'Battery terminals clean, no white powder', 'AC is cold', 'Horn works', 'First-aid kit and jack in the car'
+];
+
+const SEASONS = [
+ {m:[4,5,6], t:'Summer heat', ic:'sun', tips:['Check tyre pressure in the morning, before driving.','Check coolant level when the engine is cold.','Heat kills batteries. Get yours tested.','Park in shade. Use a sun shade on the windscreen.']},
+ {m:[7,8,9], t:'Monsoon', ic:'drop', tips:['Change old wiper blades now.','Do not drive through deep water. Water can kill the engine.','After water, press the brakes lightly a few times to dry them.','Turn on headlights in heavy rain.']},
+ {m:[10], t:'Dusty autumn', ic:'filter', tips:['Clean the air filter and AC filter.','Wash under the car after the rains.','Good time to check the battery before winter.']},
+ {m:[11,12,1], t:'Fog and smog', ic:'fog', tips:['Use low beam and fog lights in fog. Not high beam.','Keep a big gap. Motorways may close in thick fog.','Cold mornings are hard on weak batteries.','Change the AC filter. It helps in smog.']},
+ {m:[2,3], t:'Spring', ic:'leaf', tips:['Best time for a full service before summer.','Check the AC gas before the heat starts.','Check tyres for cracks after winter.']}
+];
+
+const EMERGENCY = [
+ {n:'130', t:'Motorway Police (NHMP)', d:'Breakdown or accident on a motorway or national highway.'},
+ {n:'1122', t:'Rescue 1122', d:'Ambulance and rescue. Injuries and serious accidents.'},
+ {n:'15', t:'Police', d:'Crime, robbery or threats.'},
+ {n:'16', t:'Fire brigade', d:'Car fire or fire risk.'}
+];
+const EMERGENCY_SRC = {t:'RoadSign.pk: When to call 130, 15, 1122 or 16', u:'https://www.roadsign.pk/road-safety-topics/when-to-call-130-15-1122-or-16-in-pakistan/'};
+
+const MILEAGE_TIPS = {
+ all:['Keep tyres at the right pressure.','Speed up gently. Stop gently.','Keep a steady speed on the highway.','Do not idle for a long time. Turn off the engine if you wait long.','Remove extra weight from the boot.','Use AC on a lower setting. Close windows at high speed.','Keep the air filter clean.','Plan trips to avoid traffic jams.'],
+ MT:['Change up early. Do not rev high in low gears.','Do not rest your foot on the clutch.','Use the highest gear that does not make the engine struggle.'],
+ AT:['Press the pedal softly so the car shifts up early.','Avoid pressing hard (kick-down) unless you must.'],
+ CVT:['CVT likes a smooth, steady pedal. Avoid sudden pushes.','Let the revs settle. Do not "pump" the pedal.','Use Eco mode if your car has it.'],
+ AGS:['Lift your foot a little when the gear changes.','Do not hold the car on a slope with the accelerator. Use the brake.'],
+ DCT:['In slow traffic, wait and then move in one go. Long creeping wastes fuel and heats the clutch.','Do not hold the car on a slope with the accelerator. Use the brake.'],
+ HEV:['Start gently so the electric motor does more work.','Brake early and gently. The car charges its battery while slowing.','Use Eco mode in the city.'],
+ city:['Leave early to avoid rush hour.','Join small errands into one trip.'],
+ highway:['A steady medium speed uses less fuel than fast driving.','Use cruise control if you have it.'],
+ mixed:['Join small errands into one trip.','On open roads, keep a steady speed.']
+};
+
+/* ================= HELPERS ================= */
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayStr = () => ymd(new Date());
+const parseD = s => { if (!s || typeof s !== 'string') return null; const p = s.split('-').map(Number); if (!p[0]) return null; return new Date(p[0], (p[1] || 1) - 1, p[2] || 1); };
+const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const addMonths = (d, n) => new Date(d.getFullYear(), d.getMonth() + n, d.getDate());
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + Math.round(n));
+const daysBetween = (a, b) => Math.round((startOfDay(b) - startOfDay(a)) / 86400000);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate = d => d ? d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear() : '';
+const fmtMonth = d => d ? MON[d.getMonth()] + ' ' + d.getFullYear() : '';
+const num = n => (n == null || isNaN(n)) ? 'n/a' : Number(n).toLocaleString('en-US', {maximumFractionDigits: 1});
+const kmTxt = n => num(Math.round(n)) + ' km';
+const rs = n => 'Rs ' + Number(Math.round(n)).toLocaleString('en-US');
+const R = v => v == null ? null : (Array.isArray(v) ? v : (typeof v === 'number' ? [v, v] : null));
+const fr = (v, u) => { if (v == null) return 'n/a'; if (typeof v === 'string') return v; if (typeof v === 'boolean') return v ? 'Yes' : 'No'; const r = R(v); return (r[0] === r[1] ? num(r[0]) : num(r[0]) + '–' + num(r[1])) + (u ? ' ' + u : ''); };
+const hiV = v => { const r = R(v); return r ? r[1] : null; };
+const loV = v => { const r = R(v); return r ? r[0] : null; };
+const midV = v => { const r = R(v); return r ? (r[0] + r[1]) / 2 : null; };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const toNum = v => { if (v === '' || v == null) return null; const n = Number(String(v).replace(/,/g, '')); return isFinite(n) ? n : null; };
+const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const brandOf = id => BRANDS.find(b => b.id === id) || {name: '', c: '#555'};
+const modelById = id => CARS.find(m => m.id === id) || null;
+const mName = m => m ? brandOf(m.brand).name + ' ' + m.name : 'My car';
+const mFull = m => m ? mName(m) + ' · ' + m.gen : '';
+
+/* ================= ICONS ================= */
+const ICP = {
+ home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+ fuel:'<path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M6 8h7M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+ car:'<path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-11v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 13h18M7 15.5h.01M17 15.5h.01"/>',
+ grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+ tyre:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
+ oil:'<path d="M3 10h9l3-2h4l2 2-6 7H5a2 2 0 0 1-2-2zM7 10V7h4M21 16s-1.5 2-1.5 3a1.5 1.5 0 0 0 3 0c0-1-1.5-3-1.5-3"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ battery:'<path d="M3 8h18v11H3zM7 8V5h3v3M14 8V5h3v3M7 13h3M15.5 11.5v3M14 13h3"/>',
+ filter:'<path d="M3 4h18l-7 9v6l-4 2v-8z"/>',
+ fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7 2 0 2 3 0 5M14 12c4 0 7 1 7 4 0 2-3 2-5 0M12 14c0 4-1 7-4 7-2 0-2-3 0-5M10 12c-4 0-7-1-7-4 0-2 3-2 5 0"/>',
+ spark:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ brake:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M5 8a8 8 0 0 1 4-4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+ thermo:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v7"/>',
+ belt:'<circle cx="7" cy="12" r="4"/><circle cx="18" cy="8" r="3"/><path d="M7 8l11-3M7 16l11-5"/>',
+ align:'<path d="M12 3v18M5 7h4v10H5zM15 7h4v10h-4z"/>',
+ wiper:'<path d="M3 18a9 9 0 0 1 18 0M12 18L7 8"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ copy:'<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>',
+ phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+ fog:'<path d="M4 9h16M3 13h18M5 17h14M7 5h10"/>',
+ leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>',
+ back:'<path d="M15 6l-6 6 6 6"/>',
+ down:'<path d="M6 9l6 6 6-6"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ bars:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
+ gauge:'<path d="M4 17a8 8 0 1 1 16 0M12 17l4-5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ alert:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+ garage:'<path d="M3 21V9l9-6 9 6v12M7 21v-8h10v8M7 17h10"/>',
+ clip:'<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12l2.5 2.5L16 9"/>',
+ palette:'<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+ star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
+ book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+const icon = (n, cls = '') => '<svg class="ic ' + cls + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICP[n] || ICP.info) + '</svg>';
+
+/* ================= CAR ART ================= */
+const BODIES = {
+ sedan:{d:'M14,92 L12,74 Q12,64 24,62 L72,56 L98,36 Q104,32 114,32 L158,32 Q168,32 176,40 L194,56 L222,60 Q230,62 230,72 L230,90 Q230,92 226,92 Z', win:['M80,56 L102,39 Q106,36 114,36 L134,36 L134,56 Z','M138,36 L156,36 Q164,36 170,42 L184,56 L138,56 Z'], line:'M16,72 L228,72', w:[60,192], r:15, hl:[14,66], tl:[224,64]},
+ hatch:{d:'M18,92 L16,72 Q16,62 28,60 L64,56 L88,34 Q94,30 104,30 L182,30 Q192,30 196,40 L206,62 Q210,66 210,74 L210,90 Q210,92 206,92 Z', win:['M72,56 L92,36 Q95,34 102,34 L128,34 L128,56 Z','M132,34 L180,34 Q186,34 189,40 L196,56 L132,56 Z'], line:'M20,72 L208,72', w:[60,176], r:15, hl:[18,64], tl:[204,62]},
+ suv:{d:'M12,92 L10,66 Q10,56 22,54 L56,50 L74,26 Q78,22 88,22 L196,22 Q206,22 210,30 L222,52 Q230,56 230,66 L230,90 Q230,92 226,92 Z', win:['M64,50 L80,28 L130,28 L130,50 Z','M134,28 L170,28 L170,50 L134,50 Z','M174,28 L196,28 Q204,28 207,34 L214,50 L174,50 Z'], line:'M14,68 L228,68', w:[58,190], r:17, hl:[12,58], tl:[224,58]},
+ pickup:{d:'M12,92 L10,66 Q10,56 22,54 L60,50 L80,26 Q84,22 94,22 L140,22 Q146,22 148,28 L150,52 L230,52 L230,90 Q230,92 226,92 Z', win:['M68,50 L86,28 L112,28 L112,50 Z','M116,28 L140,28 Q143,28 144,32 L145,50 L116,50 Z'], line:'M14,68 L228,68', w:[58,194], r:16, hl:[12,58], tl:[224,58], extra:'<path d="M150,58 L230,58" stroke="rgba(0,0,0,.25)" stroke-width="2"/>'},
+ van:{d:'M14,92 L14,40 Q14,18 36,16 L206,16 Q222,16 224,32 L226,90 Q226,92 222,92 Z', win:['M22,52 L26,24 Q28,20 36,20 L64,20 L64,52 Z','M68,20 L110,20 L110,48 L68,48 Z','M114,20 L160,20 L160,48 L114,48 Z'], line:'M16,66 L224,66', w:[54,190], r:14, hl:[14,58], tl:[220,56], extra:'<path d="M112,52 L112,88" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>'}
+};
+let svgN = 0;
+function shade(hex, amt) { // amt -1..1
+  let h = hex.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const t = amt < 0 ? 0 : 255, p = Math.abs(amt);
+  r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+function carSVG(body, color, opts = {}) {
+  const B = BODIES[body] || BODIES.sedan; const id = 'cg' + (++svgN); color = /^#[0-9a-f]{6}$/i.test(color || '') ? color : '#E8501A';
+  const wheels = B.w.map(x => '<g class="wheel"><circle cx="' + x + '" cy="92" r="' + B.r + '" fill="#15181d"/><circle cx="' + x + '" cy="92" r="' + (B.r * .58) + '" fill="#c7ccd4"/><path d="M' + x + ',' + (92 - B.r * .55) + 'V' + (92 + B.r * .55) + 'M' + (x - B.r * .55) + ',92H' + (x + B.r * .55) + '" stroke="#7b8494" stroke-width="2.4"/><circle cx="' + x + '" cy="92" r="' + (B.r * .18) + '" fill="#59606c"/></g>').join('');
+  const arches = B.w.map(x => '<circle cx="' + x + '" cy="92" r="' + (B.r + 3.5) + '" fill="#0d1117"/>').join('');
+  return '<svg class="carsvg' + (opts.spin ? ' spin' : '') + '" viewBox="0 0 240 116" role="img" aria-label="' + esc(opts.label || 'Car picture') + '">' +
+   '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + shade(color, .32) + '"/><stop offset=".5" stop-color="' + color + '"/><stop offset="1" stop-color="' + shade(color, -.35) + '"/></linearGradient></defs>' +
+   '<ellipse cx="121" cy="108" rx="108" ry="5.5" class="shadow"/>' +
+   '<path d="' + B.d + '" fill="url(#' + id + ')" stroke="' + shade(color, -.45) + '" stroke-width="1.2"/>' +
+   B.win.map(w => '<path class="win" d="' + w + '"/>').join('') +
+   '<path d="' + B.line + '" stroke="rgba(255,255,255,.35)" stroke-width="1.6"/>' + (B.extra || '') +
+   '<rect x="' + B.hl[0] + '" y="' + B.hl[1] + '" width="9" height="5" rx="2.5" fill="#FFF3C4"/>' +
+   '<rect x="' + (B.tl[0] - 2) + '" y="' + B.tl[1] + '" width="7" height="6" rx="2" fill="#E0323A"/>' +
+   arches + wheels + '</svg>';
+}
+const COLORS = [['#E8501A','Orange'],['#F2F2F0','White'],['#B9BEC6','Silver'],['#5E6570','Grey'],['#15171B','Black'],['#C3202A','Red'],['#1F4FA8','Blue'],['#0B8A7C','Teal'],['#2F6B3A','Green'],['#7A5230','Brown'],['#C9A227','Gold']];
+
+/* ================= STATE ================= */
+const KEY = 'mycar.v1';
+const DEF = () => ({cars: [], active: null, theme: 'auto', onboarded: false, emergency: {}, lastPrice: '', cmp: ['swift', 'city', 'yaris']});
+let S = load();
+function load() { try { const raw = localStorage.getItem(KEY); const s = raw ? JSON.parse(raw) : null; return Object.assign(DEF(), s && typeof s === 'object' ? s : {}); } catch (e) { return DEF(); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked: app keeps working for this session */ } }
+const activeCar = () => S.cars.find(c => c.id === S.active) || S.cars[0] || null;
+const carModel = car => car ? modelById(car.modelId) : null;
+const carBody = car => (car && car.body) || ((carModel(car) || {}).body) || 'sedan';
+const carName = car => car ? (car.nick || (carModel(car) ? mName(carModel(car)) : (car.customName || 'My car'))) : 'My car';
+const carGear = car => (car && car.gear) || 'MT';
+function kmPerMonth(car) {
+  if (car.kmMonth && !car.kmAuto) return car.kmMonth;
+  // estimate from odometer and year
+  const y = Number(car.year) || new Date().getFullYear();
+  const months = Math.max(6, (new Date().getFullYear() - y) * 12 + new Date().getMonth() + 1);
+  const est = car.odo ? car.odo / months : 1200;
+  return clamp(Math.round(est / 50) * 50 || 1200, 300, 6000);
+}
+function curKm(car) {
+  const base = Number(car.odo) || 0; const d = parseD(car.odoDate);
+  if (!d) return base; const days = Math.max(0, daysBetween(d, new Date()));
+  return Math.round(base + days * kmPerMonth(car) / 30.44);
+}
+const odoAgeDays = car => { const d = parseD(car.odoDate); return d ? daysBetween(d, new Date()) : 0; };
+const severe = car => car.drive === 'city' || car.dusty;
+function itemsFor(car) {
+  const m = carModel(car);
+  return ITEMS.filter(it => {
+    if (it.beltOnly) return m ? m.drive === 'belt' : !!car.belt;
+    if (it.petrolOnly && m && m.fuel === 'Diesel') return false;
+    return true;
+  });
+}
+function interval(car, it) {
+  const m = carModel(car); const st = (car.items || {})[it.k] || {};
+  const ov = m && m.svc && m.svc[it.k];
+  let km = it.km, mo = it.mo, lvl = 'general', note = it.gen;
+  if (ov) { if (ov.km) km = ov.km; if (ov.mo) mo = ov.mo; lvl = 'model'; note = ov.note + '. ' + it.gen; }
+  let factor = 1, why = '';
+  if (km && it.sev !== 1) {
+    if (it.k === 'air' || it.k === 'ac') { if (car.dusty) { factor = it.sev; why = 'Dusty roads: shorter interval.'; } else if (car.drive === 'city' && it.k === 'ac') { factor = .85; why = 'City smog: a bit shorter.'; } }
+    else if (it.k === 'pads') { if (car.drive === 'city') { factor = it.sev; why = 'City traffic: pads wear faster.'; } else if (car.drive === 'highway') { factor = 1.15; why = 'Mostly highway: pads last longer.'; } }
+    else if (severe(car)) { factor = it.sev; why = car.dusty ? 'Dusty roads count as severe use.' : 'City traffic counts as severe use.'; }
+  }
+  if (km) km = Math.round(km * factor / 500) * 500;
+  let custom = false;
+  if (st.ckm) { km = st.ckm; custom = true; } if (st.cmo) { mo = st.cmo; custom = true; }
+  if (custom) { lvl = 'custom'; why = 'You set this interval.'; }
+  return {km, mo, lvl, note, why};
+}
+function itemStatus(car, it) {
+  const iv = interval(car, it); const st = (car.items || {})[it.k] || {}; const cur = curKm(car); const now = new Date();
+  let kmLeft = null, dLeft = null, dueKm = null, dueDate = null, frac = 1, has = false;
+  if (iv.km && st.km != null && st.km !== '') { dueKm = Number(st.km) + iv.km; kmLeft = dueKm - cur; frac = Math.min(frac, kmLeft / iv.km); has = true; }
+  if (iv.mo && st.date) { dueDate = addMonths(parseD(st.date), iv.mo); dLeft = daysBetween(now, dueDate); frac = Math.min(frac, dLeft / (iv.mo * 30.44)); has = true; }
+  if (!has) return {s: 'unknown', iv, st, frac: null, rank: 2};
+  let kmDate = kmLeft != null ? addDays(now, kmLeft / (kmPerMonth(car) / 30.44)) : null;
+  const when = [kmDate, dueDate].filter(Boolean).sort((a, b) => a - b)[0];
+  const s = frac <= 0 ? 'due' : (frac < .15 || (kmLeft != null && kmLeft < 1000) || (dLeft != null && dLeft < 30)) ? 'soon' : 'ok';
+  return {s, iv, st, kmLeft, dLeft, dueKm, dueDate, kmDate, when, frac: clamp(frac, 0, 1), rank: s === 'due' ? 0 : s === 'soon' ? 1 : 3};
+}
+function allStatus(car) { return itemsFor(car).map(it => ({it, ...itemStatus(car, it)})).sort((a, b) => a.rank - b.rank || ((a.when || 9e15) - (b.when || 9e15))); }
+function health(car) {
+  const list = allStatus(car); let tw = 0, pen = 0;
+  list.forEach(x => { tw += x.it.w; pen += x.it.w * (x.s === 'due' ? 1 : x.s === 'soon' ? .45 : x.s === 'unknown' ? .3 : (x.frac < .35 ? .1 : 0)); });
+  return tw ? Math.round(100 * (1 - pen / tw)) : 100;
+}
+const ST_LABEL = {due: 'Due now', soon: 'Soon', ok: 'OK', unknown: 'Not sure'};
+const ST_ICON = {due: 'alert', soon: 'clock', ok: 'check', unknown: 'info'};
+const statusPill = s => '<span class="pill st-' + s + '">' + icon(ST_ICON[s]) + ST_LABEL[s] + '</span>';
+const LVL_TXT = {official: 'Official', model: 'For this model', reported: 'Owner-reported', ref: 'Reference', general: 'General', pw: 'PakWheels', custom: 'Your setting'};
+const lvlBadge = l => '<span class="lvl lvl-' + (l === 'custom' ? 'model' : l) + '">' + (LVL_TXT[l] || l) + '</span>';
+function dueText(x) {
+  if (x.s === 'unknown') return 'We do not know when this was last done. Get it checked.';
+  const parts = [];
+  if (x.kmLeft != null) parts.push(x.kmLeft <= 0 ? 'Over by ' + kmTxt(-x.kmLeft) : kmTxt(x.kmLeft) + ' left');
+  if (x.dLeft != null) parts.push(x.dLeft <= 0 ? 'Date passed (' + fmtMonth(x.dueDate) + ')' : (x.dLeft < 60 ? x.dLeft + ' days left' : 'by ' + fmtMonth(x.dueDate)));
+  return parts.join(' · ');
+}
+
+/* ================= UI HELPERS ================= */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2300); }
+let lastFocus = null, confirmCb = null;
+function openSheet(html, label) { lastFocus = document.activeElement; $('#sheetBody').innerHTML = html; const w = $('#sheet'); w.hidden = false; $('.sheet', w).setAttribute('aria-label', label || 'Dialog'); const f = w.querySelector('input,select,textarea,button:not(.closex)'); setTimeout(() => { (f || $('.sheet', w)).focus && (f || $('.sheet')).focus(); }, 60); }
+function closeSheet() { $('#sheet').hidden = true; $('#sheetBody').innerHTML = ''; confirmCb = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
+function askConfirm(title, text, yesLabel, cb, danger) {
+  confirmCb = cb;
+  openSheet('<h2>' + esc(title) + '</h2><p class="muted">' + esc(text) + '</p><div class="row mt"><button class="btn sec grow" data-act="close">Cancel</button><button class="btn grow ' + (danger ? 'danger' : '') + '" data-act="confirmYes">' + esc(yesLabel) + '</button></div>', title);
+}
+function sheetHead(title) { return '<div class="row between mb"><h2>' + esc(title) + '</h2><button class="iconbtn closex" data-act="close" aria-label="Close">' + icon('x') + '</button></div>'; }
+async function copyText(txt) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(txt); return true; } } catch (e) {}
+  try { const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
+}
+function confetti() {
+  if (reduceMotion()) return;
+  const c = $('#confetti'), ctx = c.getContext('2d'); const W = c.width = innerWidth, H = c.height = innerHeight;
+  const cols = ['#E8501A', '#0B8A7C', '#F5B53D', '#2563c9', '#3DD47F', '#FF7A3D'];
+  const P = Array.from({length: 130}, () => ({x: W / 2 + (Math.random() - .5) * 80, y: H * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 4, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.random() * cols.length | 0]}));
+  let f = 0; (function tick() { ctx.clearRect(0, 0, W, H); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.vx *= .99; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }); if (++f < 120) requestAnimationFrame(tick); else ctx.clearRect(0, 0, W, H); })();
+}
+function applyTheme() {
+  const dark = S.theme === 'dark' || (S.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', dark ? '#0A0F17' : '#0F1B2D');
+}
+const seasonNow = () => { const m = new Date().getMonth() + 1; return SEASONS.find(s => s.m.includes(m)) || SEASONS[0]; };
+
+/* ================= ROUTER ================= */
+const route = () => { const h = (location.hash || '').replace(/^#\/?/, '') || 'home'; const p = h.split('/'); return {v: p[0], arg: decodeURIComponent(p[1] || '')}; };
+const go = p => { if (location.hash === '#/' + p) render(); else location.hash = '#/' + p; };
+let lastView = '';
+const NAV = [['home', 'Home', 'home'], ['service', 'Service', 'wrench'], ['fuel', 'Fuel', 'fuel'], ['cars', 'Cars', 'car'], ['more', 'More', 'grid']];
+const NAV_OF = {home: 'home', service: 'service', fuel: 'fuel', cars: 'cars', model: 'cars', compare: 'cars', more: 'more', tyres: 'more', garage: 'more', check: 'more', sos: 'more', settings: 'more'};
+function navHTML(v) { const cur = NAV_OF[v] || 'home'; return '<nav class="nav" aria-label="Main">' + NAV.map(n => '<a href="#/' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + icon(n[2]) + n[1] + '</a>').join('') + '</nav>'; }
+function topbar(title, back) { return '<header class="top">' + (back ? '<button class="iconbtn" data-act="back" aria-label="Go back">' + icon('back') + '</button>' : '') + '<h1>' + esc(title) + '</h1></header>'; }
+
+function render() {
+  const {v, arg} = route();
+  if (!S.onboarded && !S.cars.length && v !== 'setup' && !['cars', 'model', 'compare', 'settings'].includes(v)) { location.replace('#/setup'); return; }
+  const views = {home: vHome, service: vService, fuel: vFuel, cars: vCars, model: vModel, compare: vCompare, more: vMore, tyres: vTyres, garage: vGarage, check: vCheck, sos: vSos, settings: vSettings, setup: vSetup};
+  const fn = views[v] || vHome;
+  const body = fn(arg);
+  $('#app').innerHTML = v === 'setup' ? body : '<main class="wrap">' + body + '</main>' + navHTML(v);
+  if (v !== lastView) { window.scrollTo(0, 0); lastView = v; }
+  requestAnimationFrame(() => requestAnimationFrame(afterRender));
+}
+function afterRender() {
+  document.querySelectorAll('[data-w]').forEach(el => { el.style.width = el.dataset.w; });
+  const ring = $('.ring .bar'); if (ring) ring.style.strokeDashoffset = ring.dataset.off;
+  const cnt = $('[data-count]'); if (cnt) { const target = +cnt.dataset.count; if (reduceMotion()) cnt.textContent = target; else { let t0 = null; const step = ts => { t0 = t0 || ts; const p = Math.min(1, (ts - t0) / 1200); cnt.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } }
+  const nd = $('.gauge .needle'); if (nd) nd.style.transform = 'rotate(' + nd.dataset.rot + 'deg)';
+}
+
+/* ================= HOME ================= */
+function vHome() {
+  const car = activeCar();
+  if (!car) return topbar('My Car') + '<div class="card empty">' + '<div class="carbox">' + carSVG('hatch', '#E8501A') + '</div><h2>No car yet</h2><p class="muted">Add your car to get service reminders and tips.</p><button class="btn block mt" data-act="startSetup">' + icon('plus') + 'Add my car</button></div>';
+  const m = carModel(car); const list = allStatus(car); const score = health(car); const cur = curKm(car);
+  const C = 2 * Math.PI * 52, off = C * (1 - score / 100);
+  const rc = score >= 75 ? 'var(--ok)' : score >= 50 ? 'var(--soon)' : 'var(--due)';
+  const ringCol = score >= 75 ? '#3DD47F' : score >= 50 ? '#F5B53D' : '#FF6B6F';
+  const word = score >= 85 ? 'Great shape' : score >= 70 ? 'Good' : score >= 50 ? 'Needs some care' : 'Needs attention';
+  const next = list.find(x => x.s === 'due' || x.s === 'soon') || list.find(x => x.s === 'unknown') || list[0];
+  const kpm = kmPerMonth(car); const due = list.filter(x => x.s === 'due').length, soon = list.filter(x => x.s === 'soon').length;
+  const milestone = Math.ceil((cur + 1) / 10000) * 10000; const msDate = addDays(new Date(), (milestone - cur) / (kpm / 30.44));
+  const tp = tpFor(car); const sea = seasonNow(); const fa = fuelStats(car);
+  const odoOld = odoAgeDays(car) > 30;
+  let h = '<section class="hero">' +
+   '<div class="row between"><button class="switch" data-act="garageSheet" aria-label="Switch car">' + icon('car') + '<span>' + esc(carName(car)) + '</span>' + icon('down') + '</button><a class="iconbtn" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff" href="#/sos" aria-label="Emergency card">' + icon('shield') + '</a></div>' +
+   '<div class="carbox">' + carSVG(carBody(car), car.color, {spin: true, label: carName(car)}) + '</div>' +
+   '<div class="stats"><div class="ring" role="img" aria-label="Car health ' + score + ' out of 100"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="bar" cx="60" cy="60" r="52" stroke="' + ringCol + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/></svg><div class="val"><div><b data-count="' + score + '">' + score + '</b><small>Health</small></div></div></div>' +
+   '<div class="stack" style="min-width:0"><div><div style="font-weight:850;font-size:18px">' + word + '</div><div class="muted small">' + (due ? due + ' due now' : 'Nothing overdue') + (soon ? ' · ' + soon + ' soon' : '') + '</div></div>' +
+   '<button class="odo" data-act="odoSheet"><span class="muted tiny">' + (odoOld ? 'About · tap to fix' : 'Odometer') + '</span><br><b class="num">' + (odoOld ? '≈ ' : '') + num(cur) + '</b> km ' + icon('edit') + '</button></div></div></section>';
+  if (next) {
+    const col = next.s === 'due' ? 'due' : next.s === 'soon' ? 'soon' : next.s === 'ok' ? 'ok' : 'unknown';
+    h += '<div class="sec-title"><h2>Next up</h2><a href="#/service" class="small">All service</a></div>' +
+     '<div class="card next pop"><div class="bigic st-' + col + '">' + icon(next.it.ic) + '</div><div class="grow"><div class="row between wrapf"><h3>' + esc(next.it.n) + '</h3>' + statusPill(next.s) + '</div><p class="muted small">' + esc(dueText(next)) + '</p>' +
+     (next.when ? '<p class="small"><b>Expected:</b> ' + fmtMonth(next.when) + '</p>' : '') +
+     '<div class="row mt"><button class="btn sm grow" data-act="doneSheet" data-k="' + next.it.k + '">' + icon('check') + 'Done today</button><button class="iconbtn" data-act="itemSheet" data-k="' + next.it.k + '" aria-label="Edit ' + esc(next.it.n) + '">' + icon('edit') + '</button></div></div></div>';
+  }
+  h += '<div class="card mt"><div class="row">' + icon('route') + '<div class="grow small">At about <b>' + kmTxt(kpm) + ' a month</b>' + (car.kmAuto || !car.kmMonth ? ' <span class="muted">(estimated)</span>' : '') + ', you will reach <b>' + num(milestone) + ' km</b> around <b>' + fmtMonth(msDate) + '</b>.</div></div></div>';
+  h += '<div class="sec-title"><h2>Quick look</h2></div><div class="quick stagger">' +
+   '<button class="qc" data-go="tyres"><span class="k">' + icon('tyre') + 'Tyre pressure</span>' + (tp ? '<span class="v num">' + tp.f + ' / ' + tp.r + '</span><span class="muted tiny">psi front / rear · ' + (LVL_TXT[tp.lvl]) + '</span>' : '<span class="v sm">Check door sticker</span><span class="muted tiny">Tap to save yours</span>') + '</button>' +
+   '<button class="qc" data-go="model/' + (m ? m.id : '') + '"' + (m ? '' : ' disabled') + '><span class="k">' + icon('oil') + 'Engine oil</span>' + (m && m.oil ? '<span class="v sm">' + esc(m.oil.grade.split(' (')[0].split('.')[0]) + '</span><span class="muted tiny">' + LVL_TXT[m.oil.lvl] + ' · confirm in manual</span>' : '<span class="v sm">Check owner\'s manual</span><span class="muted tiny">Grade not verified</span>') + '</button>' +
+   '<button class="qc" data-go="fuel"><span class="k">' + icon('fuel') + 'Fuel average</span>' + (fa.avg ? '<span class="v num">' + fa.avg.toFixed(1) + '</span><span class="muted tiny">km/l · your real average</span>' : (m && m.avg ? '<span class="v num">' + fr(m.avg) + '</span><span class="muted tiny">km/l · PakWheels range</span>' : '<span class="v sm">Log fuel</span><span class="muted tiny">to see your average</span>')) + '</button>' +
+   '<button class="qc season" data-act="seasonSheet"><span class="k">' + icon(sea.ic) + 'This season</span><span class="v sm">' + esc(sea.t) + '</span><span class="muted tiny">' + esc(sea.tips[0]) + '</span></button></div>';
+  const worth = list.filter(x => x.s === 'due' || x.s === 'soon').slice(0, 4);
+  h += '<div class="sec-title"><h2>Worth changing now</h2></div>';
+  h += worth.length ? '<div class="list">' + worth.map(x => svcMini(x)).join('') + '</div>' : '<div class="ok-note">Nothing is due soon. Well done! Keep checking tyre pressure and oil level each month.</div>';
+  const unk = list.filter(x => x.s === 'unknown').length;
+  if (unk) h += '<div class="card mt row"><div class="mono" style="background:var(--unkSoft);color:var(--unk)">' + unk + '</div><div class="grow small">items have no date yet. Add them for better advice.</div><a class="btn sm sec" href="#/service">Add</a></div>';
+  h += '<a class="card mt row" style="text-decoration:none;color:inherit" href="#/check"><div class="mono" style="background:var(--accSoft);color:var(--acc)">' + icon('clip') + '</div><div class="grow"><h3>Monthly check</h3><p class="muted small">' + checkDone(car) + ' of ' + CHECKLIST.length + ' done this month</p></div>' + icon('chev', 'chev') + '</a>';
+  return h;
+}
+function svcMini(x) {
+  return '<div class="rowcard" role="group"><div class="mono st-' + x.s + '">' + icon(x.it.ic) + '</div><div class="grow"><b>' + esc(x.it.n) + '</b><div class="muted small">' + esc(dueText(x)) + '</div></div><button class="btn sm" data-act="doneSheet" data-k="' + x.it.k + '" aria-label="Mark ' + esc(x.it.n) + ' done">' + icon('check') + '</button></div>';
+}
+
+/* ================= SERVICE ================= */
+let svcFilter = 'all';
+function vService() {
+  const car = activeCar(); if (!car) return topbar('Service') + noCar();
+  const list = allStatus(car); const counts = {all: list.length, due: 0, soon: 0, ok: 0, unknown: 0}; list.forEach(x => counts[x.s]++);
+  const shown = svcFilter === 'all' ? list : list.filter(x => x.s === svcFilter);
+  let h = topbar('Service') + '<p class="muted small" style="margin-top:-8px">' + esc(carName(car)) + ' · ' + (severe(car) ? '<b>Severe use</b> (' + (car.dusty ? 'dusty roads' : 'city traffic') + '): some intervals are shorter.' : 'Normal use.') + '</p>';
+  h += '<div class="chips mt" role="group" aria-label="Filter">' + [['all', 'All'], ['due', 'Due'], ['soon', 'Soon'], ['unknown', 'Not sure'], ['ok', 'OK']].map(f => '<button class="chip" data-act="svcFilter" data-f="' + f[0] + '" aria-pressed="' + (svcFilter === f[0]) + '">' + f[1] + ' <span class="muted num">' + counts[f[0]] + '</span></button>').join('') + '</div>';
+  h += '<div class="list mt stagger">' + (shown.length ? shown.map(x => svcCard(car, x)).join('') : '<div class="card muted">Nothing here.</div>') + '</div>';
+  h += '<div class="sec-title"><h2>Service history</h2><button class="btn sm sec" data-act="doneSheet" data-k="">' + icon('plus') + 'Add</button></div>';
+  const log = (car.log || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.km || 0) - (a.km || 0));
+  const total = log.reduce((s, l) => s + (Number(l.cost) || 0), 0);
+  if (!log.length) h += '<div class="card muted small">No service saved yet. Tap "Done today" on any item.</div>';
+  else h += (total ? '<p class="small"><b>Total spent:</b> ' + rs(total) + '</p>' : '') + '<div class="list">' + log.map(l => '<div class="card"><div class="row between"><b>' + fmtDate(parseD(l.date)) + '</b><span class="muted small num">' + (l.km != null ? kmTxt(l.km) : '') + '</span></div><p class="small">' + esc((l.keys || []).map(k => (ITEMS.find(i => i.k === k) || {n: k}).n).join(', ') || 'Service') + '</p>' + (l.notes ? '<p class="muted small">' + esc(l.notes) + '</p>' : '') + '<div class="row between"><span class="small">' + (l.cost ? rs(l.cost) : '') + '</span><button class="linkbtn" data-act="delLog" data-id="' + esc(l.id) + '">' + 'Delete</button></div></div>').join('') + '</div>';
+  return h;
+}
+function svcCard(car, x) {
+  const used = x.frac == null ? 0 : 1 - x.frac; const col = x.s === 'due' ? 'var(--due)' : x.s === 'soon' ? 'var(--soon)' : 'var(--ok)';
+  const st = x.st || {};
+  return '<article class="card svc"><div class="head"><div class="icw st-' + x.s + '">' + icon(x.it.ic) + '</div><div class="grow"><div class="row between wrapf" style="gap:6px"><h3>' + esc(x.it.n) + '</h3>' + statusPill(x.s) + '</div><div class="muted small">' + esc(dueText(x)) + '</div></div></div>' +
+   (x.s !== 'unknown' ? '<div class="prog mt" role="progressbar" aria-label="' + esc(x.it.n) + ' used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(used * 100) + '"><i style="background:' + col + '" data-w="' + Math.round(clamp(used, .03, 1) * 100) + '%"></i></div>' : '') +
+   '<div class="meta"><div><b>Last done</b>' + (st.km != null && st.km !== '' ? kmTxt(st.km) : '—') + (st.date ? '<br>' + fmtDate(parseD(st.date)) : '') + '</div><div><b>Next</b>' + (x.dueKm ? kmTxt(x.dueKm) : '') + (x.dueKm && x.dueDate ? '<br>or ' : '') + (x.dueDate ? fmtMonth(x.dueDate) : '') + (!x.dueKm && !x.dueDate ? '—' : '') + '</div></div>' +
+   '<details class="why"><summary>Why this interval?</summary><p class="small">' + lvlBadge(x.iv.lvl) + ' Every ' + [x.iv.km ? kmTxt(x.iv.km) : '', x.iv.mo ? x.iv.mo + ' months' : ''].filter(Boolean).join(' or ') + '. ' + esc(x.iv.why) + '</p><p class="small muted">' + esc(x.iv.note) + '</p></details>' +
+   '<div class="acts"><button class="btn sm" data-act="doneSheet" data-k="' + x.it.k + '">' + icon('check') + 'Done today</button><button class="btn sm sec" data-act="itemSheet" data-k="' + x.it.k + '">' + icon('edit') + 'Edit</button></div></article>';
+}
+function doneSheetHTML(car, k) {
+  const its = itemsFor(car);
+  return sheetHead('Save a service') + '<form data-form="done"><div class="grid2"><div><label class="f" for="dkm">Odometer (km)</label><input class="inp num" id="dkm" name="km" inputmode="numeric" value="' + curKm(car) + '" required></div><div><label class="f" for="ddate">Date</label><input class="inp" id="ddate" type="date" name="date" value="' + todayStr() + '" max="' + todayStr() + '" required></div></div>' +
+   '<label class="f">What was done?</label><div class="list">' + its.map(it => '<label class="check"><input type="checkbox" name="keys" value="' + it.k + '"' + (it.k === k || (k === 'oil' && false) ? ' checked' : '') + '>' + icon(it.ic) + esc(it.n) + '</label>').join('') + '</div>' +
+   '<div class="grid2"><div><label class="f" for="dcost">Cost (Rs, optional)</label><input class="inp num" id="dcost" name="cost" inputmode="numeric" placeholder="e.g. 6500"></div><div><label class="f" for="dnotes">Notes</label><input class="inp" id="dnotes" name="notes" maxlength="200" placeholder="Workshop, oil brand"></div></div>' +
+   '<button class="btn block mt" type="submit">' + icon('check') + 'Save</button></form>';
+}
+function itemSheetHTML(car, k) {
+  const it = ITEMS.find(i => i.k === k); const st = (car.items || {})[k] || {}; const iv = interval(car, it);
+  return sheetHead(it.n) + '<form data-form="item" data-k="' + k + '"><p class="muted small">When was this last done? Leave empty if you do not know.</p><div class="grid2"><div><label class="f" for="ikm">At km</label><input class="inp num" id="ikm" name="km" inputmode="numeric" value="' + (st.km != null ? esc(st.km) : '') + '"></div><div><label class="f" for="idate">On date</label><input class="inp" id="idate" type="date" name="date" max="' + todayStr() + '" value="' + esc(st.date || '') + '"></div></div>' +
+   '<label class="check mt"><input type="checkbox" name="unknown"' + (st.unknown ? ' checked' : '') + '>I don\'t know</label>' +
+   '<h3 class="mt">Your interval (optional)</h3><p class="muted small">Now: ' + [iv.km ? kmTxt(iv.km) : '', iv.mo ? iv.mo + ' months' : ''].filter(Boolean).join(' or ') + ' (' + LVL_TXT[iv.lvl] + '). Set your own from your manual.</p><div class="grid2"><div><label class="f" for="ickm">Every km</label><input class="inp num" id="ickm" name="ckm" inputmode="numeric" value="' + esc(st.ckm || '') + '" placeholder="' + (iv.km || '') + '"></div><div><label class="f" for="icmo">Every months</label><input class="inp num" id="icmo" name="cmo" inputmode="numeric" value="' + esc(st.cmo || '') + '" placeholder="' + (iv.mo || '') + '"></div></div>' +
+   '<button class="btn block mt" type="submit">Save</button></form>';
+}
+
+/* ================= TYRES ================= */
+function tpFor(car) {
+  if (car.tpF && car.tpR) return {f: car.tpF, r: car.tpR, lvl: 'custom', note: 'You saved this from your door sticker.'};
+  const m = carModel(car); return m && m.tp ? m.tp : null;
+}
+function tyreSVG() {
+  return '<svg class="tyre" viewBox="0 0 160 160" aria-hidden="true"><g class="rot"><circle cx="80" cy="80" r="70" fill="#1a1d23"/><circle cx="80" cy="80" r="66" fill="none" stroke="#2c313a" stroke-width="10" stroke-dasharray="8 6"/><circle cx="80" cy="80" r="42" fill="#c7ccd4"/>' +
+   [0, 72, 144, 216, 288].map(a => '<rect x="76" y="44" width="8" height="30" rx="4" fill="#8a93a3" transform="rotate(' + a + ' 80 80)"/>').join('') + '<circle cx="80" cy="80" r="11" fill="#59606c"/></g></svg>';
+}
+function vTyres() {
+  const car = activeCar(); if (!car) return topbar('Tyre pressure', true) + noCar();
+  const m = carModel(car); const tp = tpFor(car);
+  let h = topbar('Tyre pressure', true) + '<p class="muted small" style="margin-top:-8px">' + esc(carName(car)) + (m && m.tyre ? ' · Tyre size: <b>' + esc(m.tyre) + '</b>' : '') + '</p>';
+  h += '<div class="card mt"><div class="tyrestage"><div>' + tyreSVG() + '</div><div>' + tyreSVG() + '</div></div>' + (tp ? '' : '<div class="grid2 small muted" style="text-align:center;margin-top:6px"><span>Front</span><span>Rear</span></div>');
+  if (tp) h += '<div class="grid2 mt" style="text-align:center"><div><div class="psi num pop">' + esc(tp.f) + '<small> psi</small></div><div class="muted small">Front</div></div><div><div class="psi num pop">' + esc(tp.r) + '<small> psi</small></div><div class="muted small">Rear</div></div></div><p class="mt small">' + lvlBadge(tp.lvl) + ' ' + esc(tp.note) + '</p>' + (tp.src ? '<p class="small"><a href="' + esc(tp.src) + '" rel="noopener">Source</a></p>' : '') + (tp.lvl !== 'custom' ? '<div class="badge-note mt">Always trust the sticker on your driver door pillar first. It is made for your exact car.</div>' : '');
+  else h += '<div class="mt" style="text-align:center"><div class="psi" style="font-size:26px">Check door sticker</div><p class="muted">We could not verify a number for this car. Look at the sticker on the driver door pillar, or the owner\'s manual.</p>' + (m && m.tpNote ? '<p class="small muted">' + esc(m.tpNote) + '</p>' : '') + '</div>';
+  h += '</div>';
+  h += '<div class="card mt"><h3>Save your sticker value</h3><p class="muted small">Found the sticker? Save it here. The app will use it.</p><form data-form="tp" class="grid2"><div><label class="f" for="tpf">Front (psi)</label><input class="inp num" id="tpf" name="f" inputmode="decimal" value="' + esc(car.tpF || '') + '"></div><div><label class="f" for="tpr">Rear (psi)</label><input class="inp num" id="tpr" name="r" inputmode="decimal" value="' + esc(car.tpR || '') + '"></div><button class="btn" type="submit" style="grid-column:1/-1">Save</button></form></div>';
+  h += '<div class="sec-title"><h2>Simple tips</h2></div><div class="card stagger"><div class="tipcheck">' + icon('clock') + '<span><b>Check cold.</b> In the morning, or after the car has stood for a few hours. Warm tyres read higher.</span></div><div class="tipcheck">' + icon('sun') + '<span><b>Summer heat</b> raises pressure. Never let air out of hot tyres. Check again when cold.</span></div><div class="tipcheck">' + icon('car') + '<span><b>Full car or heavy load?</b> Use the "full load" value on the sticker.</span></div><div class="tipcheck">' + icon('tyre') + '<span><b>Check the spare tyre</b> too. A flat spare is no help.</span></div><div class="tipcheck">' + icon('gauge') + '<span><b>Use your own gauge.</b> Petrol pump gauges are often wrong.</span></div><div class="tipcheck">' + icon('fuel') + '<span><b>Low pressure wastes fuel</b> and wears tyre edges. Too high wears the centre.</span></div></div>';
+  return h;
+}
+
+/* ================= FUEL ================= */
+function fuelStats(car) {
+  const f = (car.fuel || []).slice().sort((a, b) => a.odo - b.odo);
+  const segs = []; let prevFull = null, litres = 0, cost = 0;
+  f.forEach(e => {
+    if (prevFull != null) { litres += Number(e.litres) || 0; cost += (Number(e.litres) || 0) * (Number(e.price) || 0); }
+    if (e.full) { if (prevFull != null && litres > 0) { const dist = e.odo - prevFull.odo; if (dist > 0) segs.push({date: e.date, dist, litres, cost, kml: dist / litres, cpk: cost ? cost / dist : null}); } prevFull = e; litres = 0; cost = 0; }
+  });
+  const D = segs.reduce((s, x) => s + x.dist, 0), L = segs.reduce((s, x) => s + x.litres, 0), Cc = segs.reduce((s, x) => s + (x.cost || 0), 0);
+  const spent = f.reduce((s, e) => s + (Number(e.litres) || 0) * (Number(e.price) || 0), 0);
+  return {segs, avg: L ? D / L : null, cpk: D && Cc ? Cc / D : null, spent, entries: f};
+}
+let tipTicks = {};
+function vFuel() {
+  const car = activeCar(); if (!car) return topbar('Fuel & mileage') + noCar();
+  const m = carModel(car); const g = carGear(car); const fs = fuelStats(car);
+  const tips = MILEAGE_TIPS.all.concat(MILEAGE_TIPS[g] || [], MILEAGE_TIPS[car.drive || 'mixed'] || []);
+  const ticked = tips.filter(t => tipTicks[t]).length; const rot = -90 + 180 * (0.25 + 0.7 * ticked / tips.length);
+  let h = topbar('Fuel & mileage');
+  h += '<div class="quick"><div class="qc" style="cursor:default"><span class="k">' + icon('fuel') + 'Your average</span><span class="v num">' + (fs.avg ? fs.avg.toFixed(1) : '—') + '</span><span class="muted tiny">km per litre' + (fs.avg ? '' : ' · add 2 full tanks') + '</span></div><div class="qc" style="cursor:default"><span class="k">' + icon('bars') + 'Cost per km</span><span class="v num">' + (fs.cpk ? 'Rs ' + fs.cpk.toFixed(1) : '—') + '</span><span class="muted tiny">' + (m && m.avg ? 'PakWheels range: ' + fr(m.avg, 'km/l') : 'from your log') + '</span></div></div>';
+  // log form
+  h += '<div class="sec-title"><h2>Fuel log</h2></div><div class="card"><form data-form="fuel"><div class="grid2"><div><label class="f" for="fodo">Odometer (km)</label><input class="inp num" id="fodo" name="odo" inputmode="numeric" required placeholder="' + curKm(car) + '"></div><div><label class="f" for="flit">Litres</label><input class="inp num" id="flit" name="litres" inputmode="decimal" required placeholder="e.g. 30"></div><div><label class="f" for="fpr">Price per litre (Rs)</label><input class="inp num" id="fpr" name="price" inputmode="decimal" placeholder="Today\'s price" value="' + esc(S.lastPrice || '') + '"></div><div><label class="f" for="fdate">Date</label><input class="inp" id="fdate" type="date" name="date" value="' + todayStr() + '" max="' + todayStr() + '"></div></div><label class="check mt"><input type="checkbox" name="full" checked>I filled the tank full</label><p class="muted tiny">Fill to full each time for the most correct average.</p><button class="btn block mt" type="submit">' + icon('plus') + 'Add fill-up</button></form></div>';
+  // chart
+  if (fs.segs.length) h += '<div class="card mt"><h3>Your km per litre</h3><p class="muted small">Each bar is one full tank. Tap a bar.</p>' + fuelChart(fs.segs.slice(-8), fs.avg) + '<div class="tip-pop muted" id="chartTip" aria-live="polite"></div></div>';
+  if (fs.entries.length) h += '<div class="list mt">' + fs.entries.slice().reverse().slice(0, 12).map(e => '<div class="rowcard" style="cursor:default"><div class="mono" style="background:var(--accSoft);color:var(--acc)">' + icon('fuel') + '</div><div class="grow"><b class="num">' + num(e.litres) + ' L</b>' + (e.price ? ' · Rs ' + num(e.price) + '/L' : '') + (e.full ? '' : ' · <span class="muted">part fill</span>') + '<div class="muted small num">' + kmTxt(e.odo) + ' · ' + fmtDate(parseD(e.date)) + '</div></div><button class="iconbtn" data-act="delFuel" data-id="' + esc(e.id) + '" aria-label="Delete fill-up">' + icon('trash') + '</button></div>').join('') + '</div>';
+  // trip calc
+  const defKml = fs.avg ? fs.avg.toFixed(1) : (m && m.avg ? String(Math.round(midV(m.avg))) : '');
+  h += '<div class="sec-title"><h2>Trip cost</h2></div><div class="card"><form data-form="trip" id="tripForm"><div class="grid2"><div><label class="f" for="tdist">Distance (km)</label><input class="inp num" id="tdist" name="dist" inputmode="decimal" placeholder="e.g. 375"></div><div><label class="f" for="tkml">Your km/l</label><input class="inp num" id="tkml" name="kml" inputmode="decimal" value="' + esc(defKml) + '" placeholder="e.g. 14"></div><div><label class="f" for="tpr">Petrol price (Rs/L)</label><input class="inp num" id="tpr" name="price" inputmode="decimal" placeholder="Enter today\'s price" value="' + esc(S.lastPrice || '') + '"></div><div><label class="f" for="tppl">People sharing</label><input class="inp num" id="tppl" name="ppl" inputmode="numeric" value="1"></div></div><label class="check"><input type="checkbox" name="round">Return trip too</label><div id="tripOut" class="mt" aria-live="polite"></div></form><p class="muted tiny">Petrol prices change often. Type the price you see at the pump.</p></div>';
+  // tips + gauge
+  h += '<div class="sec-title"><h2>Max mileage tips</h2></div><div class="card"><p class="muted small">For your ' + esc(GEARS[g] || g) + ' car and ' + esc(car.drive || 'mixed') + ' driving. Tick the ones you do.</p>' +
+   '<svg class="gauge" viewBox="0 0 280 160" role="img" aria-label="Illustrative mileage gauge, ' + ticked + ' of ' + tips.length + ' tips ticked"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#D23A3F"/><stop offset=".5" stop-color="#F5B53D"/><stop offset="1" stop-color="#138A48"/></linearGradient></defs><path d="M30 140 A110 110 0 0 1 250 140" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round"/><g class="needle" data-rot="' + rot.toFixed(1) + '" style="transform:rotate(-90deg)"><path d="M140 140 L140 48" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></g><circle cx="140" cy="140" r="10" fill="var(--ink)"/><text x="30" y="158" font-size="12" fill="currentColor">Wasteful</text><text x="250" y="158" font-size="12" text-anchor="end" fill="currentColor">Saver</text></svg>' +
+   '<p class="tiny muted" style="text-align:center">Illustrative only. This is not a measured value.</p><div class="mt">' + tips.map((t, i) => '<label class="tipcheck"><input type="checkbox" data-tip="' + esc(t) + '"' + (tipTicks[t] ? ' checked' : '') + '><span>' + esc(t) + '</span></label>').join('') + '</div></div>';
+  return h;
+}
+function fuelChart(segs, avg) {
+  const W = 320, H = 170, pl = 30, pb = 24, pt = 14, n = segs.length; const max = Math.max(...segs.map(s => s.kml), avg || 0) * 1.15 || 1;
+  const bw = Math.min(34, (W - pl - 10) / n - 8); const step = (W - pl - 10) / n;
+  const y = v => pt + (H - pt - pb) * (1 - v / max);
+  const ticks = [0, max / 2, max].map(v => '<line class="grid" x1="' + pl + '" x2="' + (W - 4) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (pl - 4) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + Math.round(v) + '</text>').join('');
+  const bars = segs.map((s, i) => { const x = pl + i * step + (step - bw) / 2, yy = y(s.kml), hh = Math.max(2, H - pb - yy); return '<path class="b" tabindex="0" role="button" data-act="barTip" data-t="' + esc(fmtDate(parseD(s.date)) + ': ' + s.kml.toFixed(1) + ' km/l over ' + num(s.dist) + ' km' + (s.cpk ? ', Rs ' + s.cpk.toFixed(1) + ' per km' : '')) + '" d="M' + x + ',' + (H - pb) + 'V' + (yy + 4) + 'q0,-4 4,-4h' + (bw - 8) + 'q4,0 4,4V' + (H - pb) + 'z"><title>' + s.kml.toFixed(1) + ' km/l</title></path><text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + (parseD(s.date) ? parseD(s.date).getDate() + ' ' + MON[parseD(s.date).getMonth()] : '') + '</text>'; }).join('');
+  const avgL = avg ? '<line x1="' + pl + '" x2="' + (W - 4) + '" y1="' + y(avg) + '" y2="' + y(avg) + '" stroke="var(--pri)" stroke-width="2" stroke-dasharray="5 4"/><text x="' + (W - 6) + '" y="' + (y(avg) - 5) + '" text-anchor="end" style="fill:var(--ink);font-weight:700">avg ' + avg.toFixed(1) + '</text>' : '';
+  return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bar chart of km per litre for your last ' + n + ' full tanks">' + ticks + bars + avgL + '</svg>';
+}
+function updateTrip() {
+  const f = $('#tripForm'); if (!f) return; const d = toNum(f.dist.value), k = toNum(f.kml.value), p = toNum(f.price.value), ppl = Math.max(1, toNum(f.ppl.value) || 1);
+  const out = $('#tripOut'); if (!d || !k) { out.innerHTML = '<p class="muted small">Enter distance and km/l.</p>'; return; }
+  const dist = d * (f.round.checked ? 2 : 1); const L = dist / k;
+  out.innerHTML = '<div class="quick"><div class="qc" style="cursor:default;min-height:0"><span class="k">Petrol needed</span><span class="v num">' + L.toFixed(1) + ' L</span><span class="muted tiny">' + num(dist) + ' km</span></div><div class="qc" style="cursor:default;min-height:0"><span class="k">Cost</span><span class="v num">' + (p ? rs(L * p) : '—') + '</span><span class="muted tiny">' + (p ? (ppl > 1 ? rs(L * p / ppl) + ' each' : 'total') : 'add the price') + '</span></div></div>';
+}
+
+/* ================= CARS: LIBRARY ================= */
+let libQ = '', libBrand = 'all';
+function vCars() {
+  let h = topbar('Cars') + '<div class="seg" role="group" aria-label="Section"><button aria-pressed="true">Library</button><button data-go="compare" aria-pressed="false">Compare</button></div>';
+  h += '<div class="row mt" style="position:relative"><label for="libq" class="sr" style="position:absolute;left:-9999px">Search cars</label><input class="inp" id="libq" type="search" placeholder="Search: City, Alto, hybrid…" value="' + esc(libQ) + '" autocomplete="off"></div>';
+  h += '<div class="chips mt" role="group" aria-label="Brand filter"><button class="chip" data-act="libBrand" data-b="all" aria-pressed="' + (libBrand === 'all') + '">All</button>' + BRANDS.map(b => '<button class="chip" data-act="libBrand" data-b="' + b.id + '" aria-pressed="' + (libBrand === b.id) + '"><span class="dot" style="background:' + b.c + '"></span>' + b.name + '</button>').join('') + '</div>';
+  h += '<div id="libList" class="list mt">' + libListHTML() + '</div><p class="muted tiny mt">Specs are from PakWheels and the sources on each page. Prices are ex-factory, seen ' + PRICE_SEEN + ', and may have changed.</p>';
+  return h;
+}
+function libListHTML() {
+  const q = libQ.trim().toLowerCase();
+  const res = CARS.filter(m => (libBrand === 'all' || m.brand === libBrand) && (!q || (mFull(m) + ' ' + m.body + ' ' + m.gears.map(g => GEARS[g]).join(' ') + ' ' + m.fuel).toLowerCase().includes(q)));
+  if (!res.length) return '<div class="card muted">No car found. Try another word.</div>';
+  return res.map(m => '<a class="rowcard" href="#/model/' + m.id + '" style="text-decoration:none;color:inherit"><div class="thumb">' + carSVG(m.body, brandOf(m.brand).c, {label: mName(m)}) + '</div><div class="grow"><b>' + esc(mName(m)) + '</b><div class="muted small">' + esc(m.gen) + ' · ' + m.years[0] + '–' + (m.years[1] >= 2026 && /On sale/.test(m.status) ? 'now' : m.years[1]) + '</div><div class="tiny muted">' + esc(m.gears.map(g => GEARS[g].split(' ')[0]).join(' / ')) + ' · ' + fr(m.avg, 'km/l') + '</div></div>' + icon('chev', 'chev') + '</a>').join('');
+}
+function specRow(k, v, extra) { return '<tr><th scope="row">' + esc(k) + '</th><td>' + v + (extra ? '<div class="tiny muted">' + esc(extra) + '</div>' : '') + '</td></tr>'; }
+const NA = '<span class="muted">n/a · check owner\'s manual</span>';
+function vModel(id) {
+  const m = modelById(id); if (!m) return topbar('Car', true) + '<div class="card">Car not found.</div>';
+  const b = brandOf(m.brand);
+  let h = topbar(mName(m), true) + '<div class="card"><div style="max-width:340px;margin:0 auto">' + carSVG(m.body, b.c, {spin: true, label: mName(m)}) + '</div><div class="row between wrapf mt"><div><b>' + esc(m.gen) + '</b> · ' + m.years[0] + '–' + m.years[1] + '</div><span class="pill ' + (/On sale/.test(m.status) ? 'st-ok' : 'st-unknown') + '">' + esc(m.status) + '</span></div>' + (m.note ? '<p class="small muted">' + esc(m.note) + '</p>' : '') +
+   '<div class="row mt wrapf"><button class="btn grow" data-act="addModel" data-id="' + m.id + '">' + icon('plus') + 'Add to garage</button><button class="btn sec" data-act="cmpModel" data-id="' + m.id + '">' + icon('bars') + 'Compare</button></div></div>';
+  h += '<div class="sec-title"><h2>Care facts</h2></div><div class="card"><table class="kv">' +
+   specRow('Tyre pressure', m.tp ? '<b>' + m.tp.f + ' / ' + m.tp.r + ' psi</b> (front / rear) ' + lvlBadge(m.tp.lvl) + '<div class="tiny muted">' + esc(m.tp.note) + ' <a href="' + esc(m.tp.src) + '" rel="noopener">Source</a></div>' : '<span class="muted">Check door sticker / owner\'s manual</span>') +
+   specRow('Engine oil', m.oil ? esc(m.oil.grade) + ' ' + lvlBadge(m.oil.lvl) + (m.oil.qty ? '<div class="small">' + esc(m.oil.qty) + '</div>' : '') + '<div class="tiny"><a href="' + esc(m.oil.src) + '" rel="noopener">Source</a></div>' : '<span class="muted">Check owner\'s manual</span>') +
+   specRow('Oil change', m.svc && m.svc.oil ? kmTxt(m.svc.oil.km) + ' ' + lvlBadge('model') + '<div class="tiny muted">' + esc(m.svc.oil.note) + '</div>' : '<span class="muted">About 5,000 km</span> ' + lvlBadge('general')) +
+   specRow('Timing', m.drive ? (m.drive === 'belt' ? 'Timing belt (needs changing)' : 'Timing chain (no regular change)') + ' ' + lvlBadge('general') : NA) +
+   specRow('Fuel', esc(m.fuel)) + '</table></div>';
+  h += '<div class="sec-title"><h2>Specs</h2>' + lvlBadge('pw') + '</div><div class="card"><table class="kv">' +
+   specRow('Engine', fr(m.cc, 'cc')) + specRow('Power', fr(m.hp, 'hp'), m.hpNote) + specRow('Torque', fr(m.tq, 'Nm')) + specRow('Gearbox', esc(m.gears.map(g => GEARS[g]).join(', '))) +
+   specRow('Fuel average', fr(m.avg, 'km/l'), m.avgNote) + specRow('City / Highway', (m.city ? fr(m.city) : '?') + ' / ' + (m.hwy ? fr(m.hwy) : '?') + ' km/l', 'Approximate, from PakWheels write-ups') +
+   specRow('Fuel tank', fr(m.tank, 'L')) + specRow('Tyre size', m.tyre ? esc(m.tyre) : NA) + specRow('Kerb weight', fr(m.kerb, 'kg')) + specRow('Ground clearance', fr(m.gc, 'mm')) + specRow('Seats', fr(m.seats)) +
+   specRow('Airbags', fr(m.airbags)) + specRow('ABS', m.abs == null ? NA : fr(m.abs)) + '</table></div>';
+  h += '<div class="sec-title"><h2>Variants</h2></div><div class="card"><table class="kv">' + m.variants.map(v => specRow(v.n, esc(GEARS[v.tx] || v.tx) + ' · ' + num(v.cc) + ' cc' + (v.p ? '<div><b>' + rs(v.p) + '</b> <span class="tiny muted">ex-factory, ' + PRICE_SEEN + ', may have changed</span></div>' : ''))).join('') + '</table></div>';
+  if (m.tips && m.tips.length) h += '<div class="sec-title"><h2>Owner tips</h2></div><div class="card">' + m.tips.map(t => '<div class="tipcheck">' + icon('star') + '<span>' + esc(t) + '</span></div>').join('') + '</div>';
+  h += '<div class="sec-title"><h2>Sources</h2></div><div class="card small">' + m.src.map(s => '<p><a href="' + esc(s.u) + '" rel="noopener">' + esc(s.t) + '</a></p>').join('') + '<p class="muted tiny">"n/a" means we could not verify it. Never guess: check your door sticker or owner\'s manual.</p></div>';
+  return h;
+}
+
+/* ================= COMPARE ================= */
+const CMP_COLORS = ['#E8501A', '#0B8A7C', '#2563c9'];
+const CMP_ROWS = [
+ {k: 'hp', n: 'Power', u: 'hp', v: m => hiV(m.hp), best: 'hi'},
+ {k: 'tq', n: 'Torque', u: 'Nm', v: m => hiV(m.tq), best: 'hi'},
+ {k: 'avg', n: 'Fuel average', u: 'km/l', v: m => midV(m.avg), best: 'hi', show: m => fr(m.avg)},
+ {k: 'tank', n: 'Fuel tank', u: 'L', v: m => hiV(m.tank), best: 'hi'},
+ {k: 'gc', n: 'Ground clearance', u: 'mm', v: m => hiV(m.gc), best: 'hi'},
+ {k: 'kerb', n: 'Weight (lighter wins)', u: 'kg', v: m => loV(m.kerb), best: 'lo'},
+ {k: 'seats', n: 'Seats', u: '', v: m => hiV(m.seats), best: 'hi'},
+ {k: 'airbags', n: 'Airbags', u: '', v: m => typeof m.airbags === 'string' ? null : hiV(m.airbags), best: 'hi', show: m => fr(m.airbags)},
+ {k: 'price', n: 'Lowest price (cheaper wins)', u: '', v: m => { const p = m.variants.filter(v => v.p).map(v => v.p); return p.length ? Math.min(...p) : null; }, best: 'lo', show: m => { const p = m.variants.filter(v => v.p).map(v => v.p); return p.length ? rs(Math.min(...p)) : 'n/a'; }}
+];
+function vCompare() {
+  const sel = (S.cmp || []).slice(0, 3);
+  const opts = cur => '<option value="">— None —</option>' + BRANDS.map(b => '<optgroup label="' + b.name + '">' + CARS.filter(m => m.brand === b.id).map(m => '<option value="' + m.id + '"' + (cur === m.id ? ' selected' : '') + '>' + esc(m.name + ' (' + m.gen + ')') + '</option>').join('') + '</optgroup>').join('');
+  let h = topbar('Cars') + '<div class="seg" role="group" aria-label="Section"><button data-go="cars" aria-pressed="false">Library</button><button aria-pressed="true">Compare</button></div>';
+  h += '<div class="card mt cmphead">' + [0, 1, 2].map(i => '<div class="slot"><span class="sdot" style="background:' + CMP_COLORS[i] + '"></span><label class="sr" for="cmp' + i + '" style="position:absolute;left:-9999px">Car ' + (i + 1) + '</label><select class="inp" id="cmp' + i + '" data-cmp="' + i + '">' + opts(sel[i]) + '</select></div>').join('') + '</div>';
+  const ms = sel.map(id => modelById(id)).filter(Boolean);
+  if (ms.length < 2) return h + '<div class="card mt muted">Pick at least 2 cars to compare.</div>';
+  h += '<div class="row mt wrapf">' + ms.map((m, i) => '<div class="grow" style="min-width:90px;text-align:center"><div style="max-width:120px;margin:auto">' + carSVG(m.body, CMP_COLORS[sel.indexOf(m.id)], {label: mName(m)}) + '</div><b class="small">' + esc(mName(m)) + '</b></div>').join('') + '</div>';
+  h += '<p class="muted tiny">' + icon('star', 'win-star') + ' marks the winner in each row. Ranges use the top value (fuel average uses the middle).</p><div class="cmpgrid stagger">';
+  CMP_ROWS.forEach(r => {
+    const vals = ms.map(m => r.v(m)); const known = vals.filter(v => v != null);
+    const max = known.length ? Math.max(...known) : 1; const bestV = known.length > 1 ? (r.best === 'hi' ? Math.max(...known) : Math.min(...known)) : null;
+    h += '<div class="cmprow"><div class="lbl"><span>' + esc(r.n) + '</span><span class="muted tiny">' + esc(r.u) + '</span></div>' + ms.map((m, i) => { const v = vals[i]; const col = CMP_COLORS[sel.indexOf(m.id)]; const best = v != null && v === bestV && known.filter(x => x === bestV).length < known.length; return '<div class="cbar' + (best ? ' best' : '') + '"><span class="nm">' + esc(m.name) + '</span><span class="tr"><i style="background:' + col + '" data-w="' + (v != null ? Math.round(v / max * 100) : 0) + '%"></i></span><span class="vv">' + (v == null ? '<span class="muted">n/a</span>' : esc(r.show ? r.show(m) : fr(r.k === 'kerb' ? m.kerb : r.k === 'tq' ? m.tq : r.k === 'hp' ? m.hp : r.k === 'tank' ? m.tank : r.k === 'gc' ? m.gc : m.seats))) + '</span></div>'; }).join('') + '</div>';
+  });
+  h += '<div class="cmprow"><div class="lbl">Features</div><table class="kv small">' + specRow('Gearbox', ms.map(m => '<div><b>' + esc(m.name) + ':</b> ' + esc(m.gears.map(g => GEARS[g].split(' ')[0]).join(', ')) + '</div>').join('')) + specRow('ABS', ms.map(m => '<div><b>' + esc(m.name) + ':</b> ' + (m.abs == null ? 'n/a' : esc(fr(m.abs))) + '</div>').join('')) + specRow('Tyre pressure', ms.map(m => '<div><b>' + esc(m.name) + ':</b> ' + (m.tp ? m.tp.f + '/' + m.tp.r + ' psi (' + LVL_TXT[m.tp.lvl] + ')' : 'check sticker') + '</div>').join('')) + specRow('Status', ms.map(m => '<div><b>' + esc(m.name) + ':</b> ' + esc(m.status) + '</div>').join('')) + '</table></div></div>';
+  return h;
+}
+
+/* ================= MORE ================= */
+function vMore() {
+  const car = activeCar();
+  const items = [['tyres', 'tyre', 'Tyre pressure', 'For ' + (car ? carName(car) : 'your car')], ['garage', 'garage', 'My garage', S.cars.length + ' car' + (S.cars.length === 1 ? '' : 's')], ['check', 'clip', 'Monthly check', 'A 5-minute check each month'], ['sos', 'shield', 'Emergency card', '130, 1122, 15 and your insurance'], ['settings', 'gear', 'Settings & backup', 'Theme, backup, restore, reset']];
+  let h = topbar('More') + '<div class="list morelist stagger">' + items.map(i => '<a class="rowcard" href="#/' + i[0] + '" style="text-decoration:none;color:inherit"><div class="mono">' + icon(i[1]) + '</div><div class="grow"><b>' + i[2] + '</b><div class="muted small">' + esc(i[3]) + '</div></div>' + icon('chev', 'chev') + '</a>').join('') + '</div>';
+  const sea = seasonNow();
+  h += '<div class="sec-title"><h2>' + icon(sea.ic) + ' ' + esc(sea.t) + ' tips</h2></div><div class="card">' + sea.tips.map(t => '<div class="tipcheck">' + icon('check') + '<span>' + esc(t) + '</span></div>').join('') + '</div>';
+  h += '<div class="card mt small muted"><b style="color:var(--ink)">About the numbers.</b> Labels show where each number comes from: <b>Official</b> (maker manual), <b>Owner-reported</b> (Pakistani owners quoting the sticker), <b>Reference</b> (same car or tyre abroad), <b>General</b> (common practice). Your door sticker and owner\'s manual always come first.</div>';
+  return h;
+}
+function vGarage() {
+  let h = topbar('My garage', true);
+  h += '<div class="list">' + S.cars.map(c => '<div class="rowcard" aria-pressed="' + (c.id === (activeCar() || {}).id) + '"><div class="thumb">' + carSVG(carBody(c), c.color, {label: carName(c)}) + '</div><div class="grow"><b>' + esc(carName(c)) + '</b><div class="muted small">' + esc((carModel(c) ? carModel(c).gen + ' · ' : '') + (c.year || '') + ' · ' + kmTxt(curKm(c))) + '</div><div class="row" style="gap:4px;margin-top:4px">' + (c.id === (activeCar() || {}).id ? '<span class="pill st-ok">' + icon('check') + 'In use</span>' : '<button class="btn sm sec" data-act="useCar" data-id="' + esc(c.id) + '">Use</button>') + '<button class="iconbtn" data-act="editCar" data-id="' + esc(c.id) + '" aria-label="Edit ' + esc(carName(c)) + '">' + icon('edit') + '</button><button class="iconbtn" data-act="delCar" data-id="' + esc(c.id) + '" aria-label="Delete ' + esc(carName(c)) + '">' + icon('trash') + '</button></div></div></div>').join('') + '</div>';
+  h += '<button class="btn block mt" data-act="startSetup">' + icon('plus') + 'Add another car</button>';
+  return h;
+}
+function ym() { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
+function checkDone(car) { return ((car.check || {})[ym()] || []).length; }
+function vCheck() {
+  const car = activeCar(); if (!car) return topbar('Monthly check', true) + noCar();
+  const done = (car.check || {})[ym()] || []; const pct = Math.round(done.length / CHECKLIST.length * 100);
+  let h = topbar('Monthly check', true) + '<p class="muted small" style="margin-top:-8px">' + MON[new Date().getMonth()] + ' ' + new Date().getFullYear() + ' · ' + esc(carName(car)) + '</p>';
+  h += '<div class="card"><div class="row between"><b>' + done.length + ' of ' + CHECKLIST.length + ' done</b><span class="muted small">' + pct + '%</span></div><div class="prog mt"><i style="background:var(--ok)" data-w="' + pct + '%"></i></div></div><div class="card mt">' + CHECKLIST.map((c, i) => '<label class="cl' + (done.includes(i) ? ' done' : '') + '"><input type="checkbox" data-cl="' + i + '"' + (done.includes(i) ? ' checked' : '') + '><span>' + esc(c) + '</span></label>').join('') + '</div><p class="muted tiny mt">The list starts fresh each month.</p>';
+  return h;
+}
+function vSos() {
+  const e = S.emergency || {};
+  const f = (k, l, t, ph) => '<div><label class="f" for="e_' + k + '">' + l + '</label><input class="inp" id="e_' + k + '" name="' + k + '" type="' + (t || 'text') + '" value="' + esc(e[k] || '') + '" placeholder="' + esc(ph || '') + '" maxlength="80"></div>';
+  let h = topbar('Emergency card', true) + '<div class="list">' + EMERGENCY.map(x => '<a class="sos" href="tel:' + x.n + '"><span class="n">' + x.n + '</span><span class="grow"><b>' + esc(x.t) + '</b><br><span class="muted small">' + esc(x.d) + '</span></span>' + icon('phone') + '</a>').join('') + '</div><p class="tiny muted mt">Source: <a href="' + EMERGENCY_SRC.u + '" rel="noopener">' + esc(EMERGENCY_SRC.t) + '</a>. Rescue 1122 works in most provinces.</p>';
+  h += '<div class="sec-title"><h2>My details</h2></div><div class="card"><form data-form="sos">' + f('reg', 'Car number plate', 'text', 'e.g. LEA-1234') + f('ins', 'Insurance company') + f('policy', 'Policy number') + f('insPhone', 'Insurance helpline', 'tel') + f('contact', 'Emergency contact name') + f('contactPhone', 'Emergency contact phone', 'tel') + f('blood', 'Blood group', 'text', 'e.g. B+') + '<div class="row mt"><button class="btn grow" type="submit">Save</button><button class="btn sec" type="button" data-act="copySos">' + icon('copy') + 'Copy</button></div></form></div>';
+  h += '<div class="card mt small"><b>After an accident:</b><div class="tipcheck">' + icon('alert') + '<span>Turn on hazard lights. Move to a safe place if you can.</span></div><div class="tipcheck">' + icon('phone') + '<span>Call 1122 if anyone is hurt. On a motorway, call 130.</span></div><div class="tipcheck">' + icon('clip') + '<span>Take photos. Call your insurance helpline.</span></div></div>';
+  return h;
+}
+function vSettings() {
+  let h = topbar('Settings', true);
+  h += '<div class="card"><h3>Theme</h3><div class="seg mt" role="group" aria-label="Theme">' + [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(t => '<button data-act="theme" data-t="' + t[0] + '" aria-pressed="' + (S.theme === t[0]) + '">' + t[1] + '</button>').join('') + '</div><p class="muted tiny">Auto follows your phone setting.</p></div>';
+  h += '<div class="card mt"><h3>Backup</h3><p class="muted small">Copy your data and keep it safe, for example in WhatsApp to yourself.</p><button class="btn block mt" data-act="backup">' + icon('copy') + 'Copy backup</button></div>';
+  h += '<div class="card mt"><h3>Restore</h3><p class="muted small">Paste a backup here. It replaces the data on this phone.</p><form data-form="restore"><label class="f" for="rtxt">Backup text</label><textarea class="inp" id="rtxt" name="txt" placeholder="Paste here"></textarea><button class="btn sec block mt" type="submit">Restore</button></form></div>';
+  h += '<div class="card mt"><h3>Start again</h3><p class="muted small">Delete all cars and data from this phone.</p><button class="btn danger block mt" data-act="reset">' + icon('trash') + 'Reset app</button></div>';
+  h += '<p class="muted tiny mt" style="text-align:center">My Car · works offline · your data stays on this phone</p>';
+  return h;
+}
+function noCar() { return '<div class="card empty"><p class="muted">Add your car first.</p><button class="btn" data-act="startSetup">' + icon('plus') + 'Add my car</button></div>'; }
+
+/* ================= SETUP WIZARD ================= */
+let WZ = null;
+const WZ_STEPS = ['welcome', 'brand', 'model', 'variant', 'look', 'odo', 'drive', 'oil', 'others', 'done'];
+function wzNew(editId) {
+  const c = editId ? S.cars.find(x => x.id === editId) : null;
+  WZ = {step: c ? 1 : 0, editId: editId || null, d: c ? JSON.parse(JSON.stringify(c)) : {id: uid(), brand: null, modelId: null, year: new Date().getFullYear(), variant: '', gear: '', color: '#E8501A', nick: '', odo: '', odoDate: todayStr(), kmMonth: '', kmAuto: false, drive: 'mixed', dusty: false, items: {}, log: [], fuel: [], check: {}}};
+  if (c && c.modelId) WZ.d.brand = (modelById(c.modelId) || {}).brand; if (c && !c.modelId) WZ.d.brand = 'other';
+}
+function vSetup() {
+  if (!WZ) wzNew();
+  const st = WZ_STEPS[WZ.step]; const d = WZ.d; const m = modelById(d.modelId);
+  const dots = '<div class="dots" aria-label="Step ' + (WZ.step + 1) + ' of ' + WZ_STEPS.length + '">' + WZ_STEPS.map((s, i) => '<i class="' + (i === WZ.step ? 'on' : i < WZ.step ? 'done' : '') + '"></i>').join('') + '</div>';
+  let body = '', nextLbl = 'Next', canSkip = st !== 'welcome' && st !== 'done';
+  const preview = '<div style="max-width:260px;margin:4px auto 0">' + carSVG(d.body || (m ? m.body : 'hatch'), d.color, {label: 'Your car'}) + '</div>';
+  if (st === 'welcome') {
+    body = '<div class="welcome"><div class="carbox">' + carSVG('hatch', '#E8501A', {spin: true, label: 'My Car'}) + '</div><h1>My Car</h1><p class="muted" style="font-size:18px">Your car, looked after.<br>Service reminders, tyre pressure, fuel average and more.</p><div class="card mt" style="text-align:left"><div class="tipcheck">' + icon('wrench') + '<span>Know what to change, and when.</span></div><div class="tipcheck">' + icon('fuel') + '<span>See your real fuel average.</span></div><div class="tipcheck">' + icon('shield') + '<span>Works offline. Your data stays on your phone.</span></div></div><p class="muted small mt">Setup takes about 1 minute.</p><a class="small" href="#/settings">Have a backup? Restore it</a></div>';
+    nextLbl = 'Start';
+  } else if (st === 'brand') {
+    body = '<h1>Which brand?</h1><p class="muted">Tap your car\'s brand.</p><div class="brands mt">' + BRANDS.map(b => '<button class="brand" style="--bc:' + b.c + '" data-act="wzBrand" data-b="' + b.id + '" aria-pressed="' + (d.brand === b.id) + '">' + b.name + '<small>' + CARS.filter(m => m.brand === b.id).length + ' models</small></button>').join('') + '<button class="brand" style="--bc:var(--muted)" data-act="wzBrand" data-b="other" aria-pressed="' + (d.brand === 'other') + '">Other<small>Not in the list</small></button></div>';
+  } else if (st === 'model') {
+    if (d.brand === 'other') {
+      body = '<h1>Tell us about it</h1><label class="f" for="wcn">Car name</label><input class="inp" id="wcn" data-wz="customName" value="' + esc(d.customName || '') + '" placeholder="e.g. Suzuki Ciaz" maxlength="40"><label class="f">Body type</label><div class="chips">' + [['hatch', 'Hatchback'], ['sedan', 'Sedan'], ['suv', 'SUV'], ['pickup', 'Pickup'], ['van', 'Van']].map(b => '<button class="chip" data-act="wzBody" data-b="' + b[0] + '" aria-pressed="' + ((d.body || 'sedan') === b[0]) + '">' + b[1] + '</button>').join('') + '</div><label class="check mt"><input type="checkbox" data-wzc="belt"' + (d.belt ? ' checked' : '') + '>My engine has a timing belt</label>' + preview;
+    } else {
+      body = '<h1>Which model?</h1><p class="muted">' + esc(brandOf(d.brand).name) + '</p><div class="list mt">' + CARS.filter(x => x.brand === d.brand).map(x => '<button class="rowcard" data-act="wzModel" data-id="' + x.id + '" aria-pressed="' + (d.modelId === x.id) + '"><div class="thumb">' + carSVG(x.body, d.color || brandOf(x.brand).c, {label: x.name}) + '</div><div class="grow"><b>' + esc(x.name) + '</b><div class="muted small">' + esc(x.gen) + ' · ' + x.years[0] + '–' + x.years[1] + '</div><div class="tiny muted">' + esc(x.status) + '</div></div></button>').join('') + '</div>';
+    }
+  } else if (st === 'variant') {
+    const gears = m ? m.gears : ['MT', 'AT', 'CVT', 'AGS', 'DCT', 'HEV'];
+    body = '<h1>Year and gearbox</h1><label class="f" for="wy">Model year</label><input class="inp num" id="wy" data-wz="year" inputmode="numeric" value="' + esc(d.year) + '">' + (m ? '<p class="tiny muted">' + esc(m.gen) + ' was made ' + m.years[0] + '–' + m.years[1] + '.</p>' : '') +
+     (m ? '<label class="f">Variant</label><div class="chips">' + m.variants.map(v => '<button class="chip" data-act="wzVariant" data-v="' + esc(v.n) + '" data-tx="' + v.tx + '" aria-pressed="' + (d.variant === v.n) + '">' + esc(v.n) + '</button>').join('') + '<button class="chip" data-act="wzVariant" data-v="" aria-pressed="' + (!d.variant) + '">Not sure</button></div>' : '') +
+     '<label class="f">Gearbox</label><div class="chips">' + gears.map(g => '<button class="chip" data-act="wzGear" data-g="' + g + '" aria-pressed="' + ((d.gear || gears[0]) === g) + '">' + esc(GEARS[g]) + '</button>').join('') + '</div>';
+  } else if (st === 'look') {
+    body = '<h1>Make it yours</h1>' + preview + '<label class="f">Car colour</label><div class="swatches">' + COLORS.map(c => '<button class="sw" style="background:' + c[0] + '" data-act="wzColor" data-c="' + c[0] + '" aria-pressed="' + (d.color === c[0]) + '" aria-label="' + c[1] + '"></button>').join('') + '</div><label class="f" for="wnick">Nickname (optional)</label><input class="inp" id="wnick" data-wz="nick" maxlength="30" value="' + esc(d.nick || '') + '" placeholder="' + esc(m ? mName(m) : 'My car') + '">';
+  } else if (st === 'odo') {
+    body = '<h1>How far has it gone?</h1><label class="f" for="wodo">Odometer now (km)</label><input class="inp num" id="wodo" data-wz="odo" inputmode="numeric" value="' + esc(d.odo) + '" placeholder="e.g. 42000"><p class="tiny muted">See the number on your dashboard.</p><label class="f" for="wkm">Average km per month</label><input class="inp num" id="wkm" data-wz="kmMonth" inputmode="numeric" value="' + esc(d.kmAuto ? '' : d.kmMonth) + '" placeholder="e.g. 1200"' + (d.kmAuto ? ' disabled' : '') + '><label class="check"><input type="checkbox" data-wzc="kmAuto"' + (d.kmAuto ? ' checked' : '') + '>I don\'t know. Estimate it for me.</label>';
+  } else if (st === 'drive') {
+    body = '<h1>How do you drive?</h1><div class="list mt">' + [['city', 'Mostly city', 'Traffic, short trips', 'car'], ['mixed', 'Mixed', 'City and highway', 'route'], ['highway', 'Mostly highway', 'Long, steady drives', 'gauge']].map(o => '<button class="opt" data-act="wzDrive" data-v="' + o[0] + '" aria-pressed="' + (d.drive === o[0]) + '">' + icon(o[3]) + '<span class="grow"><b>' + o[1] + '</b><br><span class="muted small">' + o[2] + '</span></span></button>').join('') + '</div><h3 class="mt2">Dusty or broken roads often?</h3><div class="seg mt" role="group" aria-label="Dusty roads"><button data-act="wzDusty" data-v="1" aria-pressed="' + !!d.dusty + '">Yes</button><button data-act="wzDusty" data-v="0" aria-pressed="' + !d.dusty + '">No</button></div><p class="tiny muted">City traffic and dust count as "severe use". Some parts need care sooner.</p>';
+  } else if (st === 'oil') {
+    const o = d.items.oil || {};
+    body = '<h1>Last oil change</h1><p class="muted">Engine oil and filter. Check your service book or the sticker on the windscreen.</p><div class="grid2"><div><label class="f" for="wok">At km</label><input class="inp num" id="wok" data-wzi="oil.km" inputmode="numeric" value="' + esc(o.km != null ? o.km : '') + '"' + (o.unknown ? ' disabled' : '') + '></div><div><label class="f" for="wod">On date</label><input class="inp" id="wod" type="date" max="' + todayStr() + '" data-wzi="oil.date" value="' + esc(o.date || '') + '"' + (o.unknown ? ' disabled' : '') + '></div></div><label class="check mt"><input type="checkbox" data-wzu="oil"' + (o.unknown ? ' checked' : '') + '>I don\'t know</label>';
+  } else if (st === 'others') {
+    const fake = Object.assign({}, d); const its = itemsFor(fake).filter(i => i.k !== 'oil' && i.k !== 'align' && i.k !== 'wipers');
+    body = '<h1>Other service</h1><p class="muted">Optional. Fill what you know. Skip the rest.</p><div class="list mt">' + its.map(it => { const o = d.items[it.k] || {}; return '<details class="itemrow"' + (o.km || o.date ? ' open' : '') + '><summary class="row" style="min-height:44px;cursor:pointer;font-weight:750">' + icon(it.ic) + '<span class="grow">' + esc(it.n) + '</span><span class="tiny muted">' + (o.km || o.date ? 'Added' : o.unknown ? 'Not sure' : 'Tap') + '</span></summary><div class="grid2"><div><label class="f" for="wi_' + it.k + 'k">At km</label><input class="inp num" id="wi_' + it.k + 'k" data-wzi="' + it.k + '.km" inputmode="numeric" value="' + esc(o.km != null ? o.km : '') + '"></div><div><label class="f" for="wi_' + it.k + 'd">On date</label><input class="inp" type="date" id="wi_' + it.k + 'd" max="' + todayStr() + '" data-wzi="' + it.k + '.date" value="' + esc(o.date || '') + '"></div></div><label class="check"><input type="checkbox" data-wzu="' + it.k + '"' + (o.unknown ? ' checked' : '') + '>I don\'t know</label></details>'; }).join('') + '</div>';
+  } else if (st === 'done') {
+    body = '<div class="welcome"><div class="carbox">' + carSVG(d.body || (m ? m.body : 'sedan'), d.color, {spin: true, label: 'Your car'}) + '</div><h1>All set!</h1><p class="muted" style="font-size:18px">' + esc(d.nick || (m ? mName(m) : d.customName || 'Your car')) + ' is in your garage.</p><p class="small muted">You can change anything later from More → My garage.</p></div>';
+    nextLbl = 'Go to my car';
+  }
+  const showBack = WZ.step > 0 && st !== 'done';
+  return '<div class="wrap nonav wz"><div class="row between"><span class="tiny muted">' + (WZ.editId ? 'Edit car' : 'Step ' + (WZ.step + 1) + ' of ' + WZ_STEPS.length) + '</span>' + (st !== 'done' ? '<button class="linkbtn" data-act="wzSkip">' + (WZ.editId ? 'Cancel' : 'Skip setup') + '</button>' : '') + '</div>' + dots + '<div class="body" id="wzBody">' + body + '</div><div class="foot">' + (showBack ? '<button class="btn sec" data-act="wzBack">' + icon('back') + 'Back</button>' : '') + (canSkip && ['oil', 'others'].includes(st) ? '<button class="btn ghost" data-act="wzNext">Skip</button>' : '') + '<button class="btn" data-act="wzNext" data-primary="1">' + nextLbl + (st === 'done' ? '' : icon('chev')) + '</button></div></div>';
+}
+function wzValid() {
+  const st = WZ_STEPS[WZ.step], d = WZ.d;
+  if (st === 'brand' && !d.brand) return 'Please pick a brand.';
+  if (st === 'model') { if (d.brand === 'other') { if (!(d.customName || '').trim()) return 'Please type a car name.'; } else if (!d.modelId) return 'Please pick a model.'; }
+  if (st === 'variant') { const y = toNum(d.year); if (!y || y < 1970 || y > new Date().getFullYear() + 1) return 'Please enter a correct year.'; }
+  if (st === 'odo') { const o = toNum(d.odo); if (o == null || o < 0 || o > 2000000) return 'Please enter the odometer km.'; if (!d.kmAuto && d.kmMonth !== '' && d.kmMonth != null && (toNum(d.kmMonth) == null || toNum(d.kmMonth) <= 0)) return 'Km per month must be a number.'; }
+  return '';
+}
+function wzFinish() {
+  const d = WZ.d; const m = modelById(d.modelId);
+  d.odo = toNum(d.odo) || 0; d.year = toNum(d.year); d.kmMonth = toNum(d.kmMonth); if (!d.kmMonth) d.kmAuto = true;
+  if (!d.gear) d.gear = m ? m.gears[0] : 'MT';
+  if (m) { d.body = m.body; delete d.customName; }
+  if (!WZ.editId) d.odoDate = todayStr();
+  Object.keys(d.items).forEach(k => { const o = d.items[k]; if (o.km !== '' && o.km != null) o.km = toNum(o.km); if (o.km === '' ) o.km = null; });
+  const i = S.cars.findIndex(c => c.id === d.id); if (i >= 0) S.cars[i] = d; else S.cars.push(d);
+  S.active = d.id; S.onboarded = true; save(); WZ = null; confetti(); go('home');
+}
+
+/* ================= ACTIONS ================= */
+const ACTS = {
+ close: closeSheet,
+ confirmYes: () => { const cb = confirmCb; closeSheet(); cb && cb(); },
+ back: () => { if (history.length > 1) history.back(); else go('home'); },
+ startSetup: () => { wzNew(); go('setup'); },
+ garageSheet: () => openSheet(sheetHead('Switch car') + '<div class="list">' + S.cars.map(c => '<button class="rowcard" data-act="useCar" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === (activeCar() || {}).id) + '"><div class="thumb">' + carSVG(carBody(c), c.color, {label: carName(c)}) + '</div><div class="grow"><b>' + esc(carName(c)) + '</b><div class="muted small">' + kmTxt(curKm(c)) + '</div></div></button>').join('') + '</div><button class="btn sec block mt" data-act="startSetup">' + icon('plus') + 'Add another car</button>', 'Switch car'),
+ useCar: t => { S.active = t.dataset.id; save(); closeSheet(); toast('Now showing ' + carName(activeCar())); render(); },
+ editCar: t => { wzNew(t.dataset.id); go('setup'); },
+ delCar: t => { const c = S.cars.find(x => x.id === t.dataset.id); askConfirm('Delete this car?', carName(c) + ' and all its service and fuel data will be removed.', 'Delete', () => { S.cars = S.cars.filter(x => x.id !== c.id); if (S.active === c.id) S.active = S.cars[0] ? S.cars[0].id : null; save(); toast('Car deleted'); render(); }, true); },
+ odoSheet: () => { const c = activeCar(); openSheet(sheetHead('Update odometer') + '<form data-form="odo"><label class="f" for="oodo">Odometer now (km)</label><input class="inp num" id="oodo" name="odo" inputmode="numeric" value="' + curKm(c) + '" required><label class="f" for="okm">Km per month</label><input class="inp num" id="okm" name="kmMonth" inputmode="numeric" value="' + (c.kmAuto ? '' : esc(c.kmMonth || '')) + '" placeholder="Estimated: ' + kmPerMonth(c) + '"><p class="tiny muted">Leave empty to let the app estimate.</p><button class="btn block mt" type="submit">Save</button></form>', 'Update odometer'); },
+ seasonSheet: () => { const s = seasonNow(); openSheet(sheetHead(s.t) + s.tips.map(t => '<div class="tipcheck">' + icon('check') + '<span>' + esc(t) + '</span></div>').join(''), s.t); },
+ doneSheet: t => openSheet(doneSheetHTML(activeCar(), t.dataset.k), 'Save a service'),
+ itemSheet: t => openSheet(itemSheetHTML(activeCar(), t.dataset.k), 'Edit item'),
+ svcFilter: t => { svcFilter = t.dataset.f; render(); },
+ delLog: t => askConfirm('Delete this entry?', 'This removes it from your history. Item dates do not change.', 'Delete', () => { const c = activeCar(); c.log = (c.log || []).filter(l => l.id !== t.dataset.id); save(); render(); }, true),
+ delFuel: t => askConfirm('Delete this fill-up?', 'Your average will be worked out again.', 'Delete', () => { const c = activeCar(); c.fuel = (c.fuel || []).filter(l => l.id !== t.dataset.id); save(); render(); }, true),
+ barTip: t => { const p = $('#chartTip'); if (p) p.textContent = t.dataset.t; },
+ libBrand: t => { libBrand = t.dataset.b; render(); },
+ addModel: t => { wzNew(); WZ.d.brand = modelById(t.dataset.id).brand; WZ.d.modelId = t.dataset.id; WZ.d.gear = modelById(t.dataset.id).gears[0]; WZ.step = 3; go('setup'); },
+ cmpModel: t => { const id = t.dataset.id; let c = (S.cmp || []).filter(x => x && x !== id); c.unshift(id); S.cmp = c.slice(0, 3); save(); go('compare'); },
+ theme: t => { S.theme = t.dataset.t; save(); applyTheme(); render(); },
+ backup: async () => { const ok = await copyText(JSON.stringify(Object.assign({app: 'my-car', v: 1, saved: todayStr()}, S))); toast(ok ? 'Backup copied. Paste it somewhere safe.' : 'Could not copy. Please try again.'); },
+ reset: () => askConfirm('Reset the app?', 'All cars, service and fuel data will be deleted from this phone. Make a backup first.', 'Delete everything', () => { S = DEF(); save(); WZ = null; toast('App reset'); go('setup'); }, true),
+ copySos: async () => { const e = S.emergency || {}; const txt = 'MY CAR – EMERGENCY\n' + EMERGENCY.map(x => x.t + ': ' + x.n).join('\n') + '\nCar: ' + (e.reg || '-') + '\nInsurance: ' + (e.ins || '-') + ' / Policy: ' + (e.policy || '-') + ' / Helpline: ' + (e.insPhone || '-') + '\nContact: ' + (e.contact || '-') + ' ' + (e.contactPhone || '') + '\nBlood group: ' + (e.blood || '-'); toast((await copyText(txt)) ? 'Copied' : 'Could not copy'); },
+ wzNext: () => { const err = wzValid(); if (err) { toast(err); return; } if (WZ_STEPS[WZ.step] === 'done') { wzFinish(); return; } WZ.step++; render(); },
+ wzBack: () => { if (WZ.step > 0) { WZ.step--; if (WZ.editId && WZ.step < 1) WZ.step = 1; render(); } },
+ wzSkip: () => {
+   if (WZ.editId) { WZ = null; go('garage'); return; }
+   const d = WZ.d; if (d.modelId || (d.brand === 'other' && d.customName)) { wzFinish(); return; }
+   S.onboarded = true; save(); WZ = null; go('home');
+ },
+ wzBrand: t => { const b = t.dataset.b; if (WZ.d.brand !== b) { WZ.d.modelId = null; WZ.d.variant = ''; WZ.d.gear = ''; } WZ.d.brand = b; WZ.step++; render(); },
+ wzModel: t => { const m = modelById(t.dataset.id); if (WZ.d.modelId !== m.id) { WZ.d.variant = ''; WZ.d.gear = m.gears[0]; WZ.d.year = Math.min(m.years[1], Math.max(m.years[0], toNum(WZ.d.year) || m.years[1])); } WZ.d.modelId = m.id; WZ.d.body = m.body; WZ.step++; render(); },
+ wzBody: t => { WZ.d.body = t.dataset.b; render(); },
+ wzVariant: t => { WZ.d.variant = t.dataset.v; if (t.dataset.tx) WZ.d.gear = t.dataset.tx; render(); },
+ wzGear: t => { WZ.d.gear = t.dataset.g; render(); },
+ wzColor: t => { WZ.d.color = t.dataset.c; render(); },
+ wzDrive: t => { WZ.d.drive = t.dataset.v; render(); },
+ wzDusty: t => { WZ.d.dusty = t.dataset.v === '1'; render(); }
+};
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g && !g.disabled) { const p = g.dataset.go; if (p && !/\/$/.test(p)) go(p); return; }
+  const t = e.target.closest('[data-act]'); if (!t) { if (e.target.id === 'sheet') closeSheet(); return; }
+  const fn = ACTS[t.dataset.act]; if (fn) { e.preventDefault(); fn(t, e); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.chart .b')) { e.preventDefault(); ACTS.barTip(e.target); }
+});
+
+/* ================= FORMS ================= */
+const FORMS = {
+ done: f => {
+  const car = activeCar(); const keys = [...f.querySelectorAll('input[name=keys]:checked')].map(i => i.value);
+  const kmv = toNum(f.km.value); const date = f.date.value || todayStr();
+  if (!keys.length) { toast('Tick at least one item.'); return; }
+  if (kmv == null || kmv < 0) { toast('Please enter the odometer km.'); return; }
+  car.items = car.items || {};
+  keys.forEach(k => { const o = car.items[k] || {}; car.items[k] = Object.assign(o, {km: kmv, date, unknown: false}); });
+  car.log = car.log || []; car.log.push({id: uid(), date, km: kmv, keys, cost: toNum(f.cost.value), notes: f.notes.value.trim().slice(0, 200)});
+  if (kmv > (Number(car.odo) || 0) && date === todayStr()) { car.odo = kmv; car.odoDate = todayStr(); }
+  save(); closeSheet(); confetti(); toast('Saved. Nice work!'); render();
+ },
+ item: f => {
+  const car = activeCar(); const k = f.dataset.k; car.items = car.items || {}; const o = car.items[k] || {};
+  const unknown = f.unknown.checked; o.km = unknown ? null : toNum(f.km.value); o.date = unknown ? '' : f.date.value; o.unknown = unknown;
+  o.ckm = toNum(f.ckm.value) || null; o.cmo = toNum(f.cmo.value) || null; car.items[k] = o; save(); closeSheet(); toast('Saved'); render();
+ },
+ odo: f => { const car = activeCar(); const v = toNum(f.odo.value); if (v == null || v < 0) { toast('Please enter a number.'); return; } car.odo = v; car.odoDate = todayStr(); const k = toNum(f.kmMonth.value); if (k && k > 0) { car.kmMonth = k; car.kmAuto = false; } else car.kmAuto = true; save(); closeSheet(); toast('Odometer updated'); render(); },
+ tp: f => { const car = activeCar(); const a = toNum(f.f.value), b = toNum(f.r.value); if ((a && (a < 15 || a > 80)) || (b && (b < 15 || b > 80))) { toast('Use psi, between 15 and 80.'); return; } car.tpF = a || null; car.tpR = b || null; save(); toast(a && b ? 'Saved your sticker values' : 'Cleared'); render(); },
+ fuel: f => {
+  const car = activeCar(); const odo = toNum(f.odo.value), L = toNum(f.litres.value), p = toNum(f.price.value);
+  if (odo == null || odo <= 0) { toast('Please enter the odometer km.'); return; }
+  if (!L || L <= 0 || L > 200) { toast('Please enter litres.'); return; }
+  car.fuel = car.fuel || []; if (car.fuel.some(e => e.odo === odo)) { toast('You already have a fill-up at this km.'); return; }
+  car.fuel.push({id: uid(), date: f.date.value || todayStr(), odo, litres: L, price: p, full: f.full.checked});
+  if (p) S.lastPrice = String(p);
+  if (odo > (Number(car.odo) || 0)) { car.odo = odo; car.odoDate = f.date.value || todayStr(); }
+  save(); toast('Fill-up added'); render();
+ },
+ trip: () => updateTrip(),
+ sos: f => { const e = {}; ['reg', 'ins', 'policy', 'insPhone', 'contact', 'contactPhone', 'blood'].forEach(k => e[k] = f[k].value.trim().slice(0, 80)); S.emergency = e; save(); toast('Saved'); },
+ restore: f => {
+  let d; try { d = JSON.parse(f.txt.value.trim()); } catch (e) { toast('This does not look like a backup.'); return; }
+  if (!d || !Array.isArray(d.cars)) { toast('This does not look like a backup.'); return; }
+  askConfirm('Restore this backup?', 'It has ' + d.cars.length + ' car(s). Data on this phone will be replaced.', 'Restore', () => { delete d.app; delete d.v; delete d.saved; S = Object.assign(DEF(), d); save(); applyTheme(); toast('Backup restored'); go('home'); });
+ }
+};
+document.addEventListener('submit', e => { const f = e.target; if (!f.dataset || !f.dataset.form) return; e.preventDefault(); const fn = FORMS[f.dataset.form]; if (fn) fn(f); });
+
+/* live inputs */
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'libq') { libQ = t.value; const l = $('#libList'); if (l) l.innerHTML = libListHTML(); return; }
+  if (t.closest && t.closest('#tripForm')) { updateTrip(); return; }
+  if (WZ && t.dataset.wz) { WZ.d[t.dataset.wz] = t.value; return; }
+  if (WZ && t.dataset.wzi) { const [k, f] = t.dataset.wzi.split('.'); WZ.d.items[k] = WZ.d.items[k] || {}; WZ.d.items[k][f] = t.value; if (t.value) WZ.d.items[k].unknown = false; return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.cmp != null) { const c = (S.cmp || []).slice(); while (c.length < 3) c.push(''); c[+t.dataset.cmp] = t.value; S.cmp = c; save(); render(); return; }
+  if (t.dataset.tip != null) { tipTicks[t.dataset.tip] = t.checked; const car = activeCar(); const g = carGear(car); const tips = MILEAGE_TIPS.all.concat(MILEAGE_TIPS[g] || [], MILEAGE_TIPS[car.drive || 'mixed'] || []); const n = tips.filter(x => tipTicks[x]).length; const nd = $('.gauge .needle'); if (nd) nd.style.transform = 'rotate(' + (-90 + 180 * (0.25 + 0.7 * n / tips.length)) + 'deg)'; const sv = $('.gauge'); if (sv) sv.setAttribute('aria-label', 'Illustrative mileage gauge, ' + n + ' of ' + tips.length + ' tips ticked'); return; }
+  if (t.dataset.cl != null) { const car = activeCar(); car.check = car.check || {}; const k = ym(); let a = car.check[k] || []; const i = +t.dataset.cl; a = t.checked ? [...new Set(a.concat(i))] : a.filter(x => x !== i); car.check[k] = a; save(); if (a.length === CHECKLIST.length) { confetti(); toast('Monthly check complete!'); } render(); return; }
+  if (WZ && t.dataset.wzc) { WZ.d[t.dataset.wzc] = t.checked; if (t.dataset.wzc === 'kmAuto') render(); return; }
+  if (WZ && t.dataset.wzu) { const k = t.dataset.wzu; WZ.d.items[k] = WZ.d.items[k] || {}; WZ.d.items[k].unknown = t.checked; if (t.checked) { WZ.d.items[k].km = null; WZ.d.items[k].date = ''; } render(); return; }
+  if (WZ && t.dataset.wzi && t.type === 'date') { const [k, f] = t.dataset.wzi.split('.'); WZ.d.items[k] = WZ.d.items[k] || {}; WZ.d.items[k][f] = t.value; }
+});
+
+/* ================= START ================= */
+window.addEventListener('hashchange', () => { if (!$('#sheet').hidden) closeSheet(); render(); });
+if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const fn = () => { if (S.theme === 'auto') applyTheme(); }; mq.addEventListener ? mq.addEventListener('change', fn) : mq.addListener && mq.addListener(fn); }
+applyTheme();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "my-car",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Car - car care, service tracker, fuel log and car guide for Pakistan",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
