@@ -22,6 +22,7 @@ The app itself is `www/index.html`. GitHub turns it into an Android APK automati
 Open **Terminal** and run:
 
 ```bash
+cd /Users/zeshanhaider
 unzip my-car.zip        # skip if the Mac already unzipped it
 cd my-car
 bash push-to-github.sh
@@ -34,8 +35,8 @@ The script:
 
 ## Step 2: Get the APK
 
-- GitHub builds the APK in about 5 minutes: `https://github.com/Zeshan495/my-car/actions`
-- When the build has a green tick, open **Releases**: `https://github.com/Zeshan495/my-car/releases`
+- GitHub builds the APK in about 5 minutes: `https://github.com/YOUR-NAME/my-car/actions`
+- When the build has a green tick, open **Releases**: `https://github.com/YOUR-NAME/my-car/releases`
 - Download `MyCar.apk`.
 
 ## Step 3: Install on your Android phone
@@ -49,6 +50,7 @@ The script:
 Change `www/index.html`, then in Terminal:
 
 ```bash
+cd /Users/zeshanhaider/my-car
 git add -A && git commit -m "Update" && git push
 ```
 
@@ -59,3 +61,4 @@ A new APK appears on the Releases page. Install it over the old one: your saved 
 - This is a **debug** APK: fine for your own phone, not for the Play Store.
 - This is a new app (`pk.zeshan.mycar`). It does not replace "My Swift Guide". Both can be on the phone.
 - Your data is saved inside the app on your phone. Use **More → Settings & backup → Copy backup** now and then.
+- Car figures come from PakWheels, maker manuals and other sources listed on each car page. Always check your door sticker and owner's manual first.
